@@ -1,9 +1,41 @@
 {
-  "variants": {
-    "eggs=0": { "model": "peckandperch:block/nest" },
-    "eggs=1": { "model": "peckandperch:block/nest" },
-    "eggs=2": { "model": "peckandperch:block/nest" },
-    "eggs=3": { "model": "peckandperch:block/nest" },
-    "eggs=4": { "model": "peckandperch:block/nest" }
-  }
+  "multipart": [
+    {
+      "apply": {
+        "model": "peckandperch:block/nest"
+      }
+    },
+    {
+      "when": {
+        "eggs": "1|2|3|4"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_1"
+      }
+    },
+    {
+      "when": {
+        "eggs": "2|3|4"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_2"
+      }
+    },
+    {
+      "when": {
+        "eggs": "3|4"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_3"
+      }
+    },
+    {
+      "when": {
+        "eggs": "4"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_4"
+      }
+    }
+  ]
 }

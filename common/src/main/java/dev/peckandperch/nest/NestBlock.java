@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 
 public class NestBlock extends BaseEntityBlock {
 
+    // shortcut: eggs render white whatever their variant; per-variant colours need a block entity renderer, revisit in milestone 7
     public static final IntegerProperty EGGS = IntegerProperty.create("eggs", 0, NestBlockEntity.SLOTS);
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 8, 15);
 
