@@ -1,5 +1,6 @@
 package dev.peckandperch;
 
+import dev.peckandperch.platform.NeoForgePlatformHelper;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 
@@ -7,6 +8,7 @@ import net.neoforged.fml.common.Mod;
 public class PeckAndPerchNeoForge {
 
     public PeckAndPerchNeoForge(IEventBus modBus) {
+        NeoForgePlatformHelper.modBus = modBus;
         PeckAndPerch.init();
     }
 }

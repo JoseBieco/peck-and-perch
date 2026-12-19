@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "eggs=0": { "model": "peckandperch:block/nest" },
+    "eggs=1": { "model": "peckandperch:block/nest" },
+    "eggs=2": { "model": "peckandperch:block/nest" },
+    "eggs=3": { "model": "peckandperch:block/nest" },
+    "eggs=4": { "model": "peckandperch:block/nest" }
+  }
+}

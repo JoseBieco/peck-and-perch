@@ -1,0 +1,19 @@
+package dev.peckandperch.registry;
+
+import dev.peckandperch.Constants;
+import dev.peckandperch.platform.Services;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.ai.village.poi.PoiType;
+
+public final class ModPoiTypes {
+
+    public static final ResourceKey<PoiType> NEST = Constants.key(Registries.POINT_OF_INTEREST_TYPE, "nest");
+
+    private ModPoiTypes() {
+    }
+
+    public static void init() {
+        Services.PLATFORM.registerPoi("nest", 1, 1, ModBlocks.NEST);
+    }
+}
