@@ -14,4 +14,7 @@ public interface ForagingChicken {
 
     /** Client side: runs while the chicken broods or perches, drives the {@code sit} animation. */
     AnimationState peckandperch$sitAnimation();
+
+    /** Client side: started by the crow entity event, drives the rooster's {@code crow} animation. */
+    AnimationState peckandperch$crowAnimation();
 }

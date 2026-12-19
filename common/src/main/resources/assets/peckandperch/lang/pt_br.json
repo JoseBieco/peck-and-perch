@@ -3,5 +3,6 @@
   "gamerule.peckandperch.rooster_required": "Galo necessário para ovos férteis",
   "item.peckandperch.fertile": "Fértil",
   "item.peckandperch.worm": "Minhoca",
-  "block.peckandperch.perch": "Poleiro"
+  "block.peckandperch.perch": "Poleiro",
+  "subtitles.peckandperch.entity.rooster.crow": "Galo canta"
 }

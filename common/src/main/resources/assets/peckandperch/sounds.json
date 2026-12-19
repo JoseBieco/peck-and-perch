@@ -1,0 +1,11 @@
+{
+  "entity.rooster.crow": {
+    "subtitle": "subtitles.peckandperch.entity.rooster.crow",
+    "sounds": [
+      {
+        "name": "peckandperch:rooster_crow",
+        "attenuation_distance": 32
+      }
+    ]
+  }
+}

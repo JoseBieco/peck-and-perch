@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "peckandperch:dawn",
+  "function": "peckandperch:hen_never_crows",
+  "max_ticks": 500,
+  "structure": "peckandperch:flat_11x4x11"
+}

@@ -3,5 +3,6 @@
   "gamerule.peckandperch.rooster_required": "Rooster required for fertile eggs",
   "item.peckandperch.fertile": "Fertile",
   "item.peckandperch.worm": "Worm",
-  "block.peckandperch.perch": "Perch"
+  "block.peckandperch.perch": "Perch",
+  "subtitles.peckandperch.entity.rooster.crow": "Rooster crows"
 }

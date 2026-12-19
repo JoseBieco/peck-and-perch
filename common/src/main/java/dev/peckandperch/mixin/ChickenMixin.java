@@ -3,6 +3,9 @@ package dev.peckandperch.mixin;
 import com.mojang.serialization.Codec;
 import dev.peckandperch.chicken.ChickenFlag;
 import dev.peckandperch.chicken.RoosterChicken;
+import dev.peckandperch.chicken.RoosterRules;
+import dev.peckandperch.registry.ModSounds;
+import net.minecraft.sounds.SoundSource;
 import dev.peckandperch.forage.ForageGoal;
 import dev.peckandperch.perch.FlockGoal;
 import dev.peckandperch.perch.PerchGoal;
@@ -52,7 +55,25 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
     private static final String FORAGE_COOLDOWN = "peckandperch:forage_cooldown";
 
     @Unique
+    private static final String HATCHED = "peckandperch:hatched";
+    @Unique
+    private static final String LAST_CROW_DAY = "peckandperch:last_crow_day";
+    /** Entity event the client turns into the {@code crow} animation. */
+    @Unique
+    private static final byte CROW_EVENT = 101;
+
+    @Unique
     private boolean peckandperch$sexAssigned;
+    @Unique
+    private long peckandperch$hatched = -1;
+    @Unique
+    private long peckandperch$lastCrowDay = RoosterRules.NEVER;
+    @Unique
+    private int peckandperch$crowDelay = -1;
+    @Unique
+    private int peckandperch$crowCount;
+    @Unique
+    private final AnimationState peckandperch$crowAnimation = new AnimationState();
     @Unique
     private int peckandperch$forageCooldown;
     @Unique
@@ -85,8 +106,31 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
         if (!peckandperch$sexAssigned) {
             peckandperch$setRooster(getRandom().nextFloat() < ROOSTER_CHANCE);
         }
+        if (peckandperch$hatched < 0) {
+            peckandperch$hatched = level().getGameTime();
+        }
         if (peckandperch$isRooster()) {
             eggTime = Math.max(eggTime, 2);
+            if (!isBaby() && !level().dimensionType().hasFixedTime()) {
+                peckandperch$tickCrow();
+            }
+        }
+    }
+
+    /** Spec §6: once a day, when the day clock passes 0–200, each adult rooster crows after 0–100 ticks. */
+    @Unique
+    private void peckandperch$tickCrow() {
+        long clock = level().getDefaultClockTime();
+        if (peckandperch$crowDelay < 0) {
+            if (RoosterRules.shouldCrow(clock, peckandperch$lastCrowDay)) {
+                peckandperch$lastCrowDay = RoosterRules.day(clock);
+                peckandperch$crowDelay = getRandom().nextInt(RoosterRules.MAX_CROW_DELAY + 1);
+            }
+        } else if (peckandperch$crowDelay-- == 0) {
+            level().playSound(null, getX(), getY(), getZ(), ModSounds.ROOSTER_CROW.get(), SoundSource.NEUTRAL,
+                    2.0F, 0.9F + getRandom().nextFloat() * 0.2F);
+            level().broadcastEntityEvent(this, CROW_EVENT);
+            peckandperch$crowCount++;
         }
     }
 
@@ -117,6 +161,12 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
         if (peckandperch$forageCooldown > 0) {
             output.putInt(FORAGE_COOLDOWN, peckandperch$forageCooldown);
         }
+        if (peckandperch$hatched >= 0) {
+            output.putLong(HATCHED, peckandperch$hatched);
+        }
+        if (peckandperch$lastCrowDay != RoosterRules.NEVER) {
+            output.putLong(LAST_CROW_DAY, peckandperch$lastCrowDay);
+        }
         if (peckandperch$sexAssigned) {
             output.store(ROOSTER, Codec.BOOL, peckandperch$isRooster());
         }
@@ -130,6 +180,8 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
     private void peckandperch$load(ValueInput input, CallbackInfo ci) {
         input.read(ROOSTER, Codec.BOOL).ifPresent(this::peckandperch$setRooster);
         peckandperch$forageCooldown = input.getIntOr(FORAGE_COOLDOWN, 0);
+        peckandperch$hatched = input.getLongOr(HATCHED, -1);
+        peckandperch$lastCrowDay = input.getLongOr(LAST_CROW_DAY, RoosterRules.NEVER);
         peckandperch$pendingEgg = input.read(PENDING_EGG, ItemStack.CODEC).orElse(ItemStack.EMPTY);
         peckandperch$targetNest = input.read(TARGET_NEST, BlockPos.CODEC).orElse(null);
     }
@@ -138,6 +190,8 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
     public void handleEntityEvent(byte id) {
         if (id == ForageGoal.PECK_EVENT) {
             peckandperch$peckAnimation.start(tickCount);
+        } else if (id == CROW_EVENT) {
+            peckandperch$crowAnimation.start(tickCount);
         } else {
             super.handleEntityEvent(id);
         }
@@ -156,6 +210,21 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
     @Override
     public AnimationState peckandperch$peckAnimation() {
         return peckandperch$peckAnimation;
+    }
+
+    @Override
+    public AnimationState peckandperch$crowAnimation() {
+        return peckandperch$crowAnimation;
+    }
+
+    @Override
+    public long peckandperch$hatched() {
+        return peckandperch$hatched;
+    }
+
+    @Override
+    public int peckandperch$crowCount() {
+        return peckandperch$crowCount;
     }
 
     @Override
