@@ -5,6 +5,7 @@ import dev.peckandperch.chicken.ChickenFlag;
 import dev.peckandperch.client.RoosterModel;
 import dev.peckandperch.client.RoosterRenderState;
 import dev.peckandperch.forage.ForagingChicken;
+import net.minecraft.world.entity.AnimationState;
 import dev.peckandperch.platform.Services;
 import net.minecraft.client.model.animal.chicken.ChickenModel;
 import net.minecraft.client.renderer.entity.ChickenRenderer;
@@ -43,6 +44,9 @@ public abstract class ChickenRendererMixin extends MobRenderer<Chicken, ChickenR
     private void peckandperch$extractRooster(Chicken chicken, ChickenRenderState state, float partialTicks, CallbackInfo ci) {
         ((RoosterRenderState) state).peckandperch$setRooster(!chicken.isBaby() && Services.PLATFORM.getChickenFlag(chicken, ChickenFlag.ROOSTER));
         ((RoosterRenderState) state).peckandperch$peckAnimation().copyFrom(((ForagingChicken) chicken).peckandperch$peckAnimation());
+        AnimationState sit = ((ForagingChicken) chicken).peckandperch$sitAnimation();
+        sit.animateWhen(Services.PLATFORM.getChickenFlag(chicken, ChickenFlag.BROODY) || Services.PLATFORM.getChickenFlag(chicken, ChickenFlag.PERCHED), chicken.tickCount);
+        ((RoosterRenderState) state).peckandperch$sitAnimation().copyFrom(sit);
     }
 
     /** Runs after vanilla picked the variant model, right before drawing. */

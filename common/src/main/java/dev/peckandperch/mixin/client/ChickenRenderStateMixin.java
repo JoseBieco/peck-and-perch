@@ -13,6 +13,13 @@ public abstract class ChickenRenderStateMixin implements RoosterRenderState {
     private boolean peckandperch$rooster;
     @Unique
     private final AnimationState peckandperch$peck = new AnimationState();
+    @Unique
+    private final AnimationState peckandperch$sit = new AnimationState();
+
+    @Override
+    public AnimationState peckandperch$sitAnimation() {
+        return peckandperch$sit;
+    }
 
     @Override
     public AnimationState peckandperch$peckAnimation() {

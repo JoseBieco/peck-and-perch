@@ -11,4 +11,7 @@ public interface ForagingChicken {
 
     /** Client side: started by {@link ForageGoal#PECK_EVENT}, drives the {@code peck} animation. */
     AnimationState peckandperch$peckAnimation();
+
+    /** Client side: runs while the chicken broods or perches, drives the {@code sit} animation. */
+    AnimationState peckandperch$sitAnimation();
 }

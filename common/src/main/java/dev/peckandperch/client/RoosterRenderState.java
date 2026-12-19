@@ -11,4 +11,7 @@ public interface RoosterRenderState {
 
     /** Copy of the chicken's foraging {@code peck} animation state. */
     AnimationState peckandperch$peckAnimation();
+
+    /** Copy of the chicken's {@code sit} animation state. */
+    AnimationState peckandperch$sitAnimation();
 }
