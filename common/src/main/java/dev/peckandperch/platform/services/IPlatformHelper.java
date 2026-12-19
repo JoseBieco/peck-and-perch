@@ -12,6 +12,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 
+import java.util.function.Consumer;
+import net.minecraft.world.entity.Entity;
 import java.util.function.Supplier;
 
 /** The single abstraction point between loaders. */
@@ -31,6 +33,9 @@ public interface IPlatformHelper {
 
     /** Runs {@code task} once registration is finished (common setup), on the main thread. */
     void onSetup(Runnable task);
+
+    /** Runs for every entity that joins a server level (spawned, loaded from disk or changing dimension). */
+    void onServerEntityJoin(Consumer<Entity> listener);
 
     void addToCreativeTab(ResourceKey<CreativeModeTab> tab, Supplier<? extends ItemLike> item);
 

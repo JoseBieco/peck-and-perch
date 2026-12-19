@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "peckandperch:fox_gets_rooster_avoidance",
+  "max_ticks": 400,
+  "structure": "peckandperch:flat_11x4x11"
+}

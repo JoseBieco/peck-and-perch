@@ -3,6 +3,7 @@ package dev.peckandperch.mixin;
 import com.mojang.serialization.Codec;
 import dev.peckandperch.chicken.ChickenFlag;
 import dev.peckandperch.chicken.RoosterChicken;
+import dev.peckandperch.chicken.RoosterRivalGoal;
 import dev.peckandperch.chicken.RoosterRules;
 import dev.peckandperch.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
@@ -154,6 +155,7 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
         goalSelector.addGoal(4, peckandperch$perchGoal);
         goalSelector.addGoal(5, new ForageGoal((Chicken) (Object) this));
         goalSelector.addGoal(6, new FlockGoal((Chicken) (Object) this));
+        goalSelector.addGoal(3, new RoosterRivalGoal((Chicken) (Object) this));
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))

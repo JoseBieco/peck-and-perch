@@ -1,5 +1,6 @@
 package dev.peckandperch;
 
+import dev.peckandperch.chicken.RoosterAvoidGoal;
 import dev.peckandperch.gametest.ModGameTests;
 import dev.peckandperch.platform.Services;
 import dev.peckandperch.registry.ModBlockEntities;
@@ -21,6 +22,7 @@ public final class PeckAndPerch {
         ModGameRules.init();
         ModComponents.init();
         ModSounds.init();
+        Services.PLATFORM.onServerEntityJoin(RoosterAvoidGoal::onEntityJoin);
         ModBlocks.init();
         ModItems.init();
         ModBlockEntities.init();
