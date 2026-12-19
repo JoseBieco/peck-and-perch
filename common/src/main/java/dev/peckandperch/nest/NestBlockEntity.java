@@ -165,11 +165,12 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
 
     @Override
     public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) {
-        return false;
+        return NestHopperRule.canInsert();
     }
 
     @Override
     public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
-        return side == Direction.DOWN; // replaced by NestHopperRule in Task 2
+        // shortcut: no fertility or brooding until milestone 3, so every egg counts as infertile in an IDLE nest
+        return side == Direction.DOWN && NestHopperRule.canExtract(BroodState.IDLE, false);
     }
 }

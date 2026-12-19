@@ -24,6 +24,10 @@ dependencies {
     // https://github.com/FabricMC/fabric-loader/blob/master/gradle.properties#L13
     compileOnly(annotationProcessor('io.github.llamalad7:mixinextras-common:0.5.5'))
 
+    testImplementation(platform('org.junit:junit-bom:5.13.4'))
+    testImplementation('org.junit.jupiter:junit-jupiter')
+    testRuntimeOnly('org.junit.platform:junit-platform-launcher')
+
 }
 
 configurations {
@@ -59,4 +63,8 @@ sourceSets.configureEach {
             }
         }
     }
+}
+
+test {
+    useJUnitPlatform()
 }
