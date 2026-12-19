@@ -8,6 +8,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.registries.DeferredRegister;
 
 import java.util.HashMap;
@@ -34,6 +35,11 @@ public class ForgePlatformHelper implements IPlatformHelper {
             return created;
         });
         return (Supplier<T>) deferred.register(name, factory);
+    }
+
+    @Override
+    public void onSetup(Runnable task) {
+        FMLCommonSetupEvent.getBus(modBusGroup).addListener(event -> event.enqueueWork(task));
     }
 
     @Override

@@ -26,5 +26,8 @@ public interface IPlatformHelper {
                 () -> new PoiType(ImmutableSet.copyOf(block.get().getStateDefinition().getPossibleStates()), maxTickets, validRange));
     }
 
+    /** Runs {@code task} once registration is finished (common setup), on the main thread. */
+    void onSetup(Runnable task);
+
     void addToCreativeTab(ResourceKey<CreativeModeTab> tab, Supplier<? extends ItemLike> item);
 }

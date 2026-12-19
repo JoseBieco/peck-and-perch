@@ -35,6 +35,11 @@ public class FabricPlatformHelper implements IPlatformHelper {
     }
 
     @Override
+    public void onSetup(Runnable task) {
+        task.run(); // Fabric registers immediately, so everything already exists
+    }
+
+    @Override
     public void addToCreativeTab(ResourceKey<CreativeModeTab> tab, Supplier<? extends ItemLike> item) {
         CreativeModeTabEvents.modifyOutputEvent(tab).register(output -> output.accept(item.get()));
     }

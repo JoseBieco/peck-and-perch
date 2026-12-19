@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -34,6 +35,11 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
             return created;
         });
         return (Supplier<T>) deferred.register(name, factory);
+    }
+
+    @Override
+    public void onSetup(Runnable task) {
+        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(task));
     }
 
     @Override

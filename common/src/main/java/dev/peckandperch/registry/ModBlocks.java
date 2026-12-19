@@ -1,11 +1,13 @@
 package dev.peckandperch.registry;
 
 import dev.peckandperch.Constants;
+import dev.peckandperch.mixin.FireBlockAccessor;
 import dev.peckandperch.nest.NestBlock;
 import dev.peckandperch.platform.Services;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -27,5 +29,6 @@ public final class ModBlocks {
     }
 
     public static void init() {
+        Services.PLATFORM.onSetup(() -> ((FireBlockAccessor) Blocks.FIRE).peckandperch$setFlammable(NEST.get(), 60, 20));
     }
 }
