@@ -2,6 +2,7 @@ package dev.peckandperch.mixin.client;
 
 import dev.peckandperch.client.RoosterRenderState;
 import net.minecraft.client.renderer.entity.state.ChickenRenderState;
+import net.minecraft.world.entity.AnimationState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
@@ -10,6 +11,13 @@ public abstract class ChickenRenderStateMixin implements RoosterRenderState {
 
     @Unique
     private boolean peckandperch$rooster;
+    @Unique
+    private final AnimationState peckandperch$peck = new AnimationState();
+
+    @Override
+    public AnimationState peckandperch$peckAnimation() {
+        return peckandperch$peck;
+    }
 
     @Override
     public boolean peckandperch$isRooster() {

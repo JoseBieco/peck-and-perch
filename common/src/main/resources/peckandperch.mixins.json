@@ -12,6 +12,7 @@
     "ItemStackMixin"
   ],
   "client": [
+    "client.AdultChickenModelMixin",
     "client.ChickenRendererMixin",
     "client.ChickenRenderStateMixin"
   ],
