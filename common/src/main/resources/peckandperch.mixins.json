@@ -5,7 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ChickenMixin",
-    "FireBlockAccessor"
+    "FireBlockAccessor",
+    "ItemStackMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,5 +1,6 @@
 package dev.peckandperch.gametest;
 
+import dev.peckandperch.chicken.RoosterChicken;
 import dev.peckandperch.nest.NestBlockEntity;
 import dev.peckandperch.nest.NestingChicken;
 import dev.peckandperch.registry.ModBlocks;
@@ -69,15 +70,16 @@ final class LayingGameTests {
         });
     }
 
-    private static void layNow(Chicken chicken) {
+    static void layNow(Chicken chicken) {
+        ((RoosterChicken) chicken).peckandperch$setRooster(false);
         chicken.eggTime = 1;
     }
 
-    private static NestBlockEntity nest(GameTestHelper helper) {
+    static NestBlockEntity nest(GameTestHelper helper) {
         return helper.getBlockEntity(NEST, NestBlockEntity.class);
     }
 
-    private static int groundEggs(GameTestHelper helper) {
+    static int groundEggs(GameTestHelper helper) {
         return helper.getEntities(EntityTypes.ITEM).stream()
                 .map(ItemEntity::getItem)
                 .filter(NestBlockEntity::isNestEgg)

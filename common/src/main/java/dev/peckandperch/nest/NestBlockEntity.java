@@ -1,5 +1,6 @@
 package dev.peckandperch.nest;
 
+import dev.peckandperch.registry.ModComponents;
 import dev.peckandperch.Constants;
 import dev.peckandperch.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -31,6 +32,10 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
 
     public NestBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.NEST.get(), pos, state);
+    }
+
+    public static boolean isFertile(ItemStack stack) {
+        return stack.has(ModComponents.FERTILE.get());
     }
 
     public static boolean isNestEgg(ItemStack stack) {

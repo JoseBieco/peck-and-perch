@@ -4,6 +4,8 @@ import dev.peckandperch.gametest.ModGameTests;
 import dev.peckandperch.platform.Services;
 import dev.peckandperch.registry.ModBlockEntities;
 import dev.peckandperch.registry.ModBlocks;
+import dev.peckandperch.registry.ModComponents;
+import dev.peckandperch.registry.ModGameRules;
 import dev.peckandperch.registry.ModItems;
 import dev.peckandperch.registry.ModPoiTypes;
 
@@ -15,6 +17,8 @@ public final class PeckAndPerch {
 
     public static void init() {
         // order matters on Fabric, where registration happens immediately
+        ModGameRules.init();
+        ModComponents.init();
         ModBlocks.init();
         ModItems.init();
         ModBlockEntities.init();

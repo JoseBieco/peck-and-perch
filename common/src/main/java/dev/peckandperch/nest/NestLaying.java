@@ -1,5 +1,8 @@
 package dev.peckandperch.nest;
 
+import dev.peckandperch.chicken.RoosterChicken;
+import dev.peckandperch.registry.ModComponents;
+import dev.peckandperch.registry.ModGameRules;
 import dev.peckandperch.registry.ModPoiTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -7,6 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.util.Unit;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
@@ -31,7 +35,7 @@ public final class NestLaying {
                 (type, pos) -> hasRoom(level, pos),
                 chicken.blockPosition(),
                 SEARCH_RADIUS);
-        nest.ifPresent(pos -> nesting.peckandperch$setPending(egg.copy(), pos));
+        nest.ifPresent(pos -> nesting.peckandperch$setPending(markFertility(chicken, level, egg.copy()), pos));
         return nest.isPresent();
     }
 
@@ -67,6 +71,21 @@ public final class NestLaying {
         if (reason.shouldDestroy() && chicken.level() instanceof ServerLevel level) {
             giveUp(chicken, level);
         }
+    }
+
+    /** Spec §4: fertility is decided when the hen picks the nest. */
+    private static ItemStack markFertility(Chicken hen, ServerLevel level, ItemStack egg) {
+        boolean required = level.getGameRules().get(ModGameRules.ROOSTER_REQUIRED.get());
+        if (Fertility.isFertile(required, !required || hasAdultRoosterNear(hen, level))) {
+            egg.set(ModComponents.FERTILE.get(), Unit.INSTANCE);
+        }
+        return egg;
+    }
+
+    static boolean hasAdultRoosterNear(Chicken hen, ServerLevel level) {
+        double range = Fertility.ROOSTER_RANGE;
+        return !level.getEntitiesOfClass(Chicken.class, hen.getBoundingBox().inflate(range),
+                c -> c != hen && !c.isBaby() && ((RoosterChicken) c).peckandperch$isRooster() && c.distanceToSqr(hen) <= range * range).isEmpty();
     }
 
     static boolean hasRoom(ServerLevel level, BlockPos pos) {

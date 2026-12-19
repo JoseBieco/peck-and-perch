@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.peckandperch.mixin.synced",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ChickenSyncedDataMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

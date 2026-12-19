@@ -9,6 +9,7 @@ public class PeckAndPerchNeoForge {
 
     public PeckAndPerchNeoForge(IEventBus modBus) {
         NeoForgePlatformHelper.modBus = modBus;
+        NeoForgeAttachments.TYPES.register(modBus);
         PeckAndPerch.init();
     }
 }

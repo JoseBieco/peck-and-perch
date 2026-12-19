@@ -1,6 +1,9 @@
 package dev.peckandperch.platform;
 
 import dev.peckandperch.Constants;
+import dev.peckandperch.NeoForgeAttachments;
+import dev.peckandperch.chicken.ChickenFlag;
+import net.minecraft.world.entity.animal.chicken.Chicken;
 import dev.peckandperch.platform.services.IPlatformHelper;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
@@ -35,6 +38,19 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
             return created;
         });
         return (Supplier<T>) deferred.register(name, factory);
+    }
+
+    @Override
+    public boolean getChickenFlag(Chicken chicken, ChickenFlag flag) {
+        return chicken.getData(NeoForgeAttachments.of(flag));
+    }
+
+    @Override
+    public void setChickenFlag(Chicken chicken, ChickenFlag flag, boolean value) {
+        chicken.setData(NeoForgeAttachments.of(flag), value);
+        if (!chicken.level().isClientSide()) {
+            chicken.syncData(NeoForgeAttachments.of(flag));
+        }
     }
 
     @Override

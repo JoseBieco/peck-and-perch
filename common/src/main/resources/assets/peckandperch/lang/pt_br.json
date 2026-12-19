@@ -1,3 +1,5 @@
 {
-  "block.peckandperch.nest": "Ninho"
+  "block.peckandperch.nest": "Ninho",
+  "gamerule.peckandperch.rooster_required": "Galo necessário para ovos férteis",
+  "item.peckandperch.fertile": "Fértil"
 }

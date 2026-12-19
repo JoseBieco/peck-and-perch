@@ -1,5 +1,8 @@
 package dev.peckandperch.platform.services;
 
+import dev.peckandperch.chicken.ChickenFlag;
+import dev.peckandperch.chicken.SyncedChickenFlags;
+import net.minecraft.world.entity.animal.chicken.Chicken;
 import com.google.common.collect.ImmutableSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -30,4 +33,13 @@ public interface IPlatformHelper {
     void onSetup(Runnable task);
 
     void addToCreativeTab(ResourceKey<CreativeModeTab> tab, Supplier<? extends ItemLike> item);
+
+    /** Spec §2: per-chicken data the client must see; Fabric/Forge use mixin synched data, NeoForge attachments. */
+    default boolean getChickenFlag(Chicken chicken, ChickenFlag flag) {
+        return ((SyncedChickenFlags) chicken).peckandperch$getFlag(flag);
+    }
+
+    default void setChickenFlag(Chicken chicken, ChickenFlag flag, boolean value) {
+        ((SyncedChickenFlags) chicken).peckandperch$setFlag(flag, value);
+    }
 }
