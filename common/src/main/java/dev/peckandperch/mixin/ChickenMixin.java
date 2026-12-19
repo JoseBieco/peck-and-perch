@@ -3,6 +3,8 @@ package dev.peckandperch.mixin;
 import com.mojang.serialization.Codec;
 import dev.peckandperch.chicken.ChickenFlag;
 import dev.peckandperch.chicken.RoosterChicken;
+import dev.peckandperch.forage.ForageGoal;
+import dev.peckandperch.forage.ForagingChicken;
 import dev.peckandperch.nest.BroodGoal;
 import dev.peckandperch.nest.LayInNestGoal;
 import dev.peckandperch.nest.NestLaying;
@@ -10,6 +12,7 @@ import dev.peckandperch.nest.NestingChicken;
 import dev.peckandperch.platform.Services;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Animal;
@@ -30,7 +33,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.function.BiConsumer;
 
 @Mixin(Chicken.class)
-public abstract class ChickenMixin extends Animal implements NestingChicken, RoosterChicken {
+public abstract class ChickenMixin extends Animal implements NestingChicken, RoosterChicken, ForagingChicken {
 
     @Unique
     private static final String PENDING_EGG = "peckandperch:pending_egg";
@@ -43,7 +46,14 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
     private static final float ROOSTER_CHANCE = 0.25F;
 
     @Unique
+    private static final String FORAGE_COOLDOWN = "peckandperch:forage_cooldown";
+
+    @Unique
     private boolean peckandperch$sexAssigned;
+    @Unique
+    private int peckandperch$forageCooldown;
+    @Unique
+    private final AnimationState peckandperch$peckAnimation = new AnimationState();
     @Unique
     private ItemStack peckandperch$pendingEgg = ItemStack.EMPTY;
     @Unique
@@ -61,6 +71,9 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
     private void peckandperch$sexAndLaying(CallbackInfo ci) {
         if (level().isClientSide()) {
             return;
+        }
+        if (peckandperch$forageCooldown > 0) {
+            peckandperch$forageCooldown--;
         }
         if (!peckandperch$sexAssigned) {
             peckandperch$setRooster(getRandom().nextFloat() < ROOSTER_CHANCE);
@@ -86,10 +99,14 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
     private void peckandperch$addGoals(CallbackInfo ci) {
         goalSelector.addGoal(2, new BroodGoal((Chicken) (Object) this));
         goalSelector.addGoal(3, new LayInNestGoal((Chicken) (Object) this));
+        goalSelector.addGoal(5, new ForageGoal((Chicken) (Object) this));
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void peckandperch$save(ValueOutput output, CallbackInfo ci) {
+        if (peckandperch$forageCooldown > 0) {
+            output.putInt(FORAGE_COOLDOWN, peckandperch$forageCooldown);
+        }
         if (peckandperch$sexAssigned) {
             output.store(ROOSTER, Codec.BOOL, peckandperch$isRooster());
         }
@@ -102,8 +119,33 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void peckandperch$load(ValueInput input, CallbackInfo ci) {
         input.read(ROOSTER, Codec.BOOL).ifPresent(this::peckandperch$setRooster);
+        peckandperch$forageCooldown = input.getIntOr(FORAGE_COOLDOWN, 0);
         peckandperch$pendingEgg = input.read(PENDING_EGG, ItemStack.CODEC).orElse(ItemStack.EMPTY);
         peckandperch$targetNest = input.read(TARGET_NEST, BlockPos.CODEC).orElse(null);
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == ForageGoal.PECK_EVENT) {
+            peckandperch$peckAnimation.start(tickCount);
+        } else {
+            super.handleEntityEvent(id);
+        }
+    }
+
+    @Override
+    public int peckandperch$getForageCooldown() {
+        return peckandperch$forageCooldown;
+    }
+
+    @Override
+    public void peckandperch$setForageCooldown(int ticks) {
+        peckandperch$forageCooldown = ticks;
+    }
+
+    @Override
+    public AnimationState peckandperch$peckAnimation() {
+        return peckandperch$peckAnimation;
     }
 
     @Override

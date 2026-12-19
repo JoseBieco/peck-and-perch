@@ -1,5 +1,6 @@
 {
   "block.peckandperch.nest": "Nest",
   "gamerule.peckandperch.rooster_required": "Rooster required for fertile eggs",
-  "item.peckandperch.fertile": "Fertile"
+  "item.peckandperch.fertile": "Fertile",
+  "item.peckandperch.worm": "Worm"
 }

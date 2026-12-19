@@ -1,0 +1,141 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 60
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wheat_seeds",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "peckandperch:worm",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:beetroot_seeds",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:pumpkin_seeds",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:melon_seeds",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cocoa_beans",
+          "weight": 4,
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "#minecraft:is_jungle"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_nugget",
+          "weight": 2,
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": [
+                "minecraft:desert",
+                "minecraft:badlands",
+                "minecraft:eroded_badlands",
+                "minecraft:wooded_badlands"
+              ]
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:dead_bush",
+          "weight": 3,
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": [
+                "minecraft:desert",
+                "minecraft:badlands",
+                "minecraft:eroded_badlands",
+                "minecraft:wooded_badlands"
+              ]
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "peckandperch:worm",
+          "weight": 15,
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": [
+                "minecraft:swamp",
+                "minecraft:mangrove_swamp"
+              ]
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:sweet_berries",
+          "weight": 4,
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "#minecraft:is_forest"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:sweet_berries",
+          "weight": 4,
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "#minecraft:is_taiga"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:brown_mushroom",
+          "weight": 2,
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "#minecraft:is_forest"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:brown_mushroom",
+          "weight": 2,
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "#minecraft:is_taiga"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "random_sequence": "peckandperch:gameplay/foraging"
+}
