@@ -1,5 +1,6 @@
 package dev.peckandperch;
 
+import dev.peckandperch.gametest.ModGameTests;
 import dev.peckandperch.platform.Services;
 import dev.peckandperch.registry.ModBlockEntities;
 import dev.peckandperch.registry.ModBlocks;
@@ -18,6 +19,7 @@ public final class PeckAndPerch {
         ModItems.init();
         ModBlockEntities.init();
         ModPoiTypes.init();
+        ModGameTests.init();
         Constants.LOG.info("Peck & Perch loaded on {}", Services.PLATFORM.getPlatformName());
     }
 }

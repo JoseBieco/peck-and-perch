@@ -20,6 +20,12 @@ loom {
             ideConfigGenerated(true)
             runDir('runs/client')
         }
+        gameTestServer {
+            server()
+            setConfigName('Fabric GameTest Server')
+            vmArg('-Dfabric-api.gametest')
+            runDir('runs/gametest')
+        }
         server {
             server()
             setConfigName('Fabric Server')
