@@ -8,6 +8,10 @@
     "FireBlockAccessor",
     "ItemStackMixin"
   ],
+  "client": [
+    "client.ChickenRendererMixin",
+    "client.ChickenRenderStateMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },
