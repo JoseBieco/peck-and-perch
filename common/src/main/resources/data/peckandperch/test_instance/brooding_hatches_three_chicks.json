@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "peckandperch:brooding_hatches_three_chicks",
+  "max_ticks": 300,
+  "structure": "peckandperch:flat_11x4x11"
+}

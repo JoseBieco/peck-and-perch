@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "peckandperch:broody_hen_pecks_player",
+  "max_ticks": 300,
+  "structure": "peckandperch:flat_11x4x11"
+}

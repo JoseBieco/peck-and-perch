@@ -3,6 +3,7 @@ package dev.peckandperch.mixin;
 import com.mojang.serialization.Codec;
 import dev.peckandperch.chicken.ChickenFlag;
 import dev.peckandperch.chicken.RoosterChicken;
+import dev.peckandperch.nest.BroodGoal;
 import dev.peckandperch.nest.LayInNestGoal;
 import dev.peckandperch.nest.NestLaying;
 import dev.peckandperch.nest.NestingChicken;
@@ -83,6 +84,7 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
 
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void peckandperch$addGoals(CallbackInfo ci) {
+        goalSelector.addGoal(2, new BroodGoal((Chicken) (Object) this));
         goalSelector.addGoal(3, new LayInNestGoal((Chicken) (Object) this));
     }
 

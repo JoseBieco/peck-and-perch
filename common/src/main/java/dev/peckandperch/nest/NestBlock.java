@@ -1,5 +1,9 @@
 package dev.peckandperch.nest;
 
+import dev.peckandperch.registry.ModBlockEntities;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -25,7 +29,10 @@ public class NestBlock extends BaseEntityBlock {
 
     // shortcut: eggs render white whatever their variant; per-variant colours need a block entity renderer, revisit in milestone 7
     public static final IntegerProperty EGGS = IntegerProperty.create("eggs", 0, NestBlockEntity.SLOTS);
+    /** Top of the nest, where a brooding hen sits. */
+    public static final double HEIGHT = 0.5;
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 8, 15);
+    private static final double PECK_STRENGTH = 0.4;
 
     public NestBlock(BlockBehaviour.Properties properties) {
         super(properties);
@@ -60,19 +67,29 @@ public class NestBlock extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
     }
 
-    /** Empty hand: take one egg. (The brooding hen's peck arrives with milestone 3.) */
+    /** Empty hand: take one egg; a brooding hen pecks you for it (knockback, no damage), spec §4. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!(level.getBlockEntity(pos) instanceof NestBlockEntity nest) || nest.isEmpty()) {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide()) {
+            Chicken hen = nest.sittingHen(level);
+            if (hen != null) {
+                player.knockback(PECK_STRENGTH, hen.getX() - player.getX(), hen.getZ() - player.getZ(), level.damageSources().mobAttack(hen), 0.0F);
+                hen.playAmbientSound();
+            }
             ItemStack egg = nest.takeEgg();
             if (!player.getInventory().add(egg)) {
                 popResource(level, pos, egg);
             }
         }
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide() ? null : createTickerHelper(type, ModBlockEntities.NEST.get(), NestBlockEntity::serverTick);
     }
 
     @Override

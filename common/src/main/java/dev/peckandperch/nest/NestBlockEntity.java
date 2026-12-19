@@ -1,24 +1,37 @@
 package dev.peckandperch.nest;
 
+import dev.peckandperch.chicken.RoosterChicken;
 import dev.peckandperch.registry.ModComponents;
 import dev.peckandperch.Constants;
 import dev.peckandperch.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.UUIDUtil;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
+
+import java.util.Optional;
+import java.util.UUID;
 
 /** Holds up to {@link #SLOTS} eggs, one per slot. */
 public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
@@ -28,7 +41,14 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
     private static final int[] ALL_SLOTS = {0, 1, 2, 3};
     private static final int[] NO_SLOTS = {};
 
+    private static final String BROOD_STATE = "peckandperch:brood_state";
+    private static final String BROOD_PROGRESS = "peckandperch:brood_progress";
+    private static final String BROOD_ABSENT = "peckandperch:brood_absent";
+    private static final String BROODY_HEN = "peckandperch:broody_hen";
+
     private final NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
+    private BroodingMachine machine = new BroodingMachine();
+    private @Nullable UUID broodyHen;
 
     public NestBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.NEST.get(), pos, state);
@@ -56,6 +76,95 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
         return eggCount() >= SLOTS;
     }
 
+    public int fertileCount() {
+        int count = 0;
+        for (ItemStack stack : items) {
+            if (isFertile(stack)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public BroodState broodState() {
+        return machine.state();
+    }
+
+    /** A hen takes the nest when nobody owns it, or keeps it when she already does. */
+    public boolean tryClaim(Chicken hen) {
+        if (broodyHen != null && !broodyHen.equals(hen.getUUID())) {
+            return false;
+        }
+        broodyHen = hen.getUUID();
+        setChanged();
+        return true;
+    }
+
+    public boolean isUnclaimed() {
+        return broodyHen == null;
+    }
+
+    public boolean isOwnedBy(Chicken hen) {
+        return hen.getUUID().equals(broodyHen);
+    }
+
+    /** The owner, when she is alive, brooding and sitting on this nest. */
+    public @Nullable Chicken sittingHen(Level level) {
+        if (broodyHen == null || !(level.getEntity(broodyHen) instanceof Chicken hen) || !hen.isAlive()
+                || !((RoosterChicken) hen).peckandperch$isBroody()) {
+            return null;
+        }
+        Vec3 seat = Vec3.atBottomCenterOf(worldPosition).add(0, NestBlock.HEIGHT, 0);
+        return hen.position().subtract(seat).horizontalDistanceSqr() <= 1.0
+                && Math.abs(hen.getY() - seat.y) <= 1.0 ? hen : null;
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, NestBlockEntity nest) {
+        if (nest.machine.state() == BroodState.IDLE && nest.broodyHen == null && nest.fertileCount() == 0) {
+            return;
+        }
+        if (nest.broodyHen != null && !(level.getEntity(nest.broodyHen) instanceof Chicken hen && hen.isAlive())) {
+            nest.broodyHen = null; // owner died or is gone: another hen may claim the nest
+        }
+        Chicken sitting = nest.sittingHen(level);
+        switch (nest.machine.tick(sitting != null, nest.fertileCount())) {
+            case HATCH -> nest.hatch((ServerLevel) level, sitting);
+            case SPOIL -> nest.spoil();
+            case NONE -> { }
+        }
+        nest.setChanged();
+    }
+
+    /** Spec §4: every fertile egg becomes a chick of the egg's variant; infertile ones stay. */
+    private void hatch(ServerLevel level, @Nullable Chicken hen) {
+        Vec3 seat = Vec3.atBottomCenterOf(worldPosition).add(0, NestBlock.HEIGHT, 0);
+        for (int i = 0; i < SLOTS; i++) {
+            ItemStack egg = items.get(i);
+            if (!isFertile(egg)) {
+                continue;
+            }
+            Chicken chick = EntityTypes.CHICKEN.create(level, EntitySpawnReason.BREEDING);
+            if (chick != null) {
+                chick.setAge(AgeableMob.BABY_START_AGE);
+                chick.snapTo(seat.x, seat.y, seat.z, level.getRandom().nextFloat() * 360.0F, 0.0F);
+                Optional.ofNullable(egg.get(DataComponents.CHICKEN_VARIANT)).ifPresent(chick::setVariant);
+                level.addFreshEntity(chick);
+            }
+            items.set(i, ItemStack.EMPTY);
+        }
+        if (hen != null) {
+            ((RoosterChicken) hen).peckandperch$setBroody(false);
+        }
+        broodyHen = null;
+    }
+
+    private void spoil() {
+        for (ItemStack egg : items) {
+            egg.remove(ModComponents.FERTILE.get());
+        }
+        broodyHen = null;
+    }
+
     /** Stores one egg from {@code egg} (the caller shrinks its own stack). */
     public boolean addEgg(ItemStack egg) {
         if (!isNestEgg(egg)) {
@@ -71,8 +180,13 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
         return false;
     }
 
-    /** Removes and returns one egg, or {@link ItemStack#EMPTY}. */
+    /** Removes and returns one egg, infertile ones first, or {@link ItemStack#EMPTY}. */
     public ItemStack takeEgg() {
+        for (int i = SLOTS - 1; i >= 0; i--) {
+            if (!items.get(i).isEmpty() && !isFertile(items.get(i))) {
+                return removeItemNoUpdate(i);
+            }
+        }
         for (int i = SLOTS - 1; i >= 0; i--) {
             if (!items.get(i).isEmpty()) {
                 return removeItemNoUpdate(i);
@@ -98,12 +212,20 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
         super.loadAdditional(input);
         items.clear();
         ContainerHelper.loadAllItems(input, items);
+        machine = new BroodingMachine(
+                BroodState.values()[Math.clamp(input.getIntOr(BROOD_STATE, 0), 0, BroodState.values().length - 1)],
+                input.getIntOr(BROOD_PROGRESS, 0), input.getIntOr(BROOD_ABSENT, 0));
+        broodyHen = input.read(BROODY_HEN, UUIDUtil.CODEC).orElse(null);
     }
 
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         ContainerHelper.saveAllItems(output, items);
+        output.putInt(BROOD_STATE, machine.state().ordinal());
+        output.putInt(BROOD_PROGRESS, machine.progress());
+        output.putInt(BROOD_ABSENT, machine.absentTicks());
+        output.storeNullable(BROODY_HEN, UUIDUtil.CODEC, broodyHen);
     }
 
     // --- Container ---
@@ -175,7 +297,6 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
 
     @Override
     public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
-        // shortcut: no fertility or brooding until milestone 3, so every egg counts as infertile in an IDLE nest
-        return side == Direction.DOWN && NestHopperRule.canExtract(BroodState.IDLE, false);
+        return side == Direction.DOWN && NestHopperRule.canExtract(machine.state(), isFertile(stack));
     }
 }

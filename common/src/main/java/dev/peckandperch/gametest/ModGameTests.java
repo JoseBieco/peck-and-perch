@@ -20,6 +20,7 @@ public final class ModGameTests {
         LayingGameTests.register();
         InteractionGameTests.register();
         SexGameTests.register();
+        BroodingGameTests.register();
     }
 
     static void test(String name, Consumer<GameTestHelper> function) {
