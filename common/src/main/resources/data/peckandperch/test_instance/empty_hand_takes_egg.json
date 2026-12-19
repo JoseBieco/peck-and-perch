@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "peckandperch:empty_hand_takes_egg",
+  "max_ticks": 20,
+  "structure": "peckandperch:flat_11x4x11"
+}

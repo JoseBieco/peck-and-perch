@@ -18,6 +18,7 @@ public final class ModGameTests {
     public static void init() {
         NestGameTests.register();
         LayingGameTests.register();
+        InteractionGameTests.register();
     }
 
     static void test(String name, Consumer<GameTestHelper> function) {
