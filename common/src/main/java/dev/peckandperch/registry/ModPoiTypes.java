@@ -1,5 +1,7 @@
 package dev.peckandperch.registry;
 
+import dev.peckandperch.perch.PerchSeats;
+
 import dev.peckandperch.Constants;
 import dev.peckandperch.platform.Services;
 import net.minecraft.core.registries.Registries;
@@ -10,10 +12,13 @@ public final class ModPoiTypes {
 
     public static final ResourceKey<PoiType> NEST = Constants.key(Registries.POINT_OF_INTEREST_TYPE, "nest");
 
+    public static final ResourceKey<PoiType> PERCH = Constants.key(Registries.POINT_OF_INTEREST_TYPE, "perch");
+
     private ModPoiTypes() {
     }
 
     public static void init() {
         Services.PLATFORM.registerPoi("nest", 1, 1, ModBlocks.NEST);
+        Services.PLATFORM.registerPoi("perch", PerchSeats.COUNT, 1, ModBlocks.PERCH);
     }
 }

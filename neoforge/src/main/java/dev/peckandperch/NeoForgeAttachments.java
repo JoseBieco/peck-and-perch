@@ -14,12 +14,17 @@ public final class NeoForgeAttachments {
     public static final DeferredRegister<AttachmentType<?>> TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, Constants.MOD_ID);
     private static final Supplier<AttachmentType<Boolean>> ROOSTER = flag("rooster");
     private static final Supplier<AttachmentType<Boolean>> BROODY = flag("broody");
+    private static final Supplier<AttachmentType<Boolean>> PERCHED = flag("perched");
 
     private NeoForgeAttachments() {
     }
 
     public static AttachmentType<Boolean> of(ChickenFlag flag) {
-        return (flag == ChickenFlag.ROOSTER ? ROOSTER : BROODY).get();
+        return (switch (flag) {
+            case ROOSTER -> ROOSTER;
+            case BROODY -> BROODY;
+            case PERCHED -> PERCHED;
+        }).get();
     }
 
     private static Supplier<AttachmentType<Boolean>> flag(String name) {

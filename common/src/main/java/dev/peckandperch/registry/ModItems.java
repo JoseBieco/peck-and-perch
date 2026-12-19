@@ -19,6 +19,11 @@ public final class ModItems {
                     .setId(Constants.key(Registries.ITEM, "nest"))
                     .useBlockDescriptionPrefix()));
 
+    public static final Supplier<Item> PERCH = Services.PLATFORM.register(BuiltInRegistries.ITEM, "perch",
+            () -> new BlockItem(ModBlocks.PERCH.get(), new Item.Properties()
+                    .setId(Constants.key(Registries.ITEM, "perch"))
+                    .useBlockDescriptionPrefix()));
+
     /** Spec §3: fishing bait (off hand) and chick feed (#minecraft:chicken_food). */
     public static final Supplier<Item> WORM = Services.PLATFORM.register(BuiltInRegistries.ITEM, "worm",
             () -> new Item(new Item.Properties().setId(Constants.key(Registries.ITEM, "worm"))));
@@ -34,6 +39,7 @@ public final class ModItems {
 
     public static void init() {
         Services.PLATFORM.addToCreativeTab(FUNCTIONAL_BLOCKS, NEST);
+        Services.PLATFORM.addToCreativeTab(FUNCTIONAL_BLOCKS, PERCH);
         Services.PLATFORM.addToCreativeTab(INGREDIENTS, WORM);
     }
 }

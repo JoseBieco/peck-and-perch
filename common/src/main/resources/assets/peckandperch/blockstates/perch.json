@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "peckandperch:block/perch"
+    },
+    "facing=east": {
+      "model": "peckandperch:block/perch",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "peckandperch:block/perch",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "peckandperch:block/perch",
+      "y": 270
+    }
+  }
+}

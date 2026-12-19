@@ -23,6 +23,8 @@ public abstract class ChickenSyncedDataMixin extends Animal implements SyncedChi
     private static final EntityDataAccessor<Boolean> PECKANDPERCH$DATA_ROOSTER = SynchedEntityData.defineId(Chicken.class, EntityDataSerializers.BOOLEAN);
     @Unique
     private static final EntityDataAccessor<Boolean> PECKANDPERCH$DATA_BROODY = SynchedEntityData.defineId(Chicken.class, EntityDataSerializers.BOOLEAN);
+    @Unique
+    private static final EntityDataAccessor<Boolean> PECKANDPERCH$DATA_PERCHED = SynchedEntityData.defineId(Chicken.class, EntityDataSerializers.BOOLEAN);
 
     protected ChickenSyncedDataMixin(EntityType<? extends Animal> type, Level level) {
         super(type, level);
@@ -32,6 +34,7 @@ public abstract class ChickenSyncedDataMixin extends Animal implements SyncedChi
     private void peckandperch$defineData(SynchedEntityData.Builder builder, CallbackInfo ci) {
         builder.define(PECKANDPERCH$DATA_ROOSTER, false);
         builder.define(PECKANDPERCH$DATA_BROODY, false);
+        builder.define(PECKANDPERCH$DATA_PERCHED, false);
     }
 
     @Override
@@ -46,6 +49,10 @@ public abstract class ChickenSyncedDataMixin extends Animal implements SyncedChi
 
     @Unique
     private static EntityDataAccessor<Boolean> peckandperch$accessor(ChickenFlag flag) {
-        return flag == ChickenFlag.ROOSTER ? PECKANDPERCH$DATA_ROOSTER : PECKANDPERCH$DATA_BROODY;
+        return switch (flag) {
+            case ROOSTER -> PECKANDPERCH$DATA_ROOSTER;
+            case BROODY -> PECKANDPERCH$DATA_BROODY;
+            case PERCHED -> PECKANDPERCH$DATA_PERCHED;
+        };
     }
 }

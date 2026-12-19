@@ -13,4 +13,8 @@ public interface RoosterChicken {
     boolean peckandperch$isBroody();
 
     void peckandperch$setBroody(boolean broody);
+
+    boolean peckandperch$isPerched();
+
+    void peckandperch$setPerched(boolean perched);
 }

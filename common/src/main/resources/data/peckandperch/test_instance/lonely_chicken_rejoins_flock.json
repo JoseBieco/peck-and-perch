@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "peckandperch:lonely_chicken_rejoins_flock",
+  "max_ticks": 600,
+  "structure": "peckandperch:flat_11x4x11"
+}

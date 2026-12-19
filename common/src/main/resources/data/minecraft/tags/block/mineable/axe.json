@@ -1,3 +1,6 @@
 {
-  "values": ["peckandperch:nest"]
+  "values": [
+    "peckandperch:nest",
+    "peckandperch:perch"
+  ]
 }

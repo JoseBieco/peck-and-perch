@@ -4,6 +4,9 @@ import com.mojang.serialization.Codec;
 import dev.peckandperch.chicken.ChickenFlag;
 import dev.peckandperch.chicken.RoosterChicken;
 import dev.peckandperch.forage.ForageGoal;
+import dev.peckandperch.perch.FlockGoal;
+import dev.peckandperch.perch.PerchGoal;
+import dev.peckandperch.perch.PerchingChicken;
 import dev.peckandperch.forage.ForagingChicken;
 import dev.peckandperch.nest.BroodGoal;
 import dev.peckandperch.nest.LayInNestGoal;
@@ -33,7 +36,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.function.BiConsumer;
 
 @Mixin(Chicken.class)
-public abstract class ChickenMixin extends Animal implements NestingChicken, RoosterChicken, ForagingChicken {
+public abstract class ChickenMixin extends Animal implements NestingChicken, RoosterChicken, ForagingChicken, PerchingChicken {
 
     @Unique
     private static final String PENDING_EGG = "peckandperch:pending_egg";
@@ -53,7 +56,11 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
     @Unique
     private int peckandperch$forageCooldown;
     @Unique
+    private @Nullable PerchGoal peckandperch$perchGoal;
+    @Unique
     private final AnimationState peckandperch$peckAnimation = new AnimationState();
+    @Unique
+    private final AnimationState peckandperch$sitAnimation = new AnimationState();
     @Unique
     private ItemStack peckandperch$pendingEgg = ItemStack.EMPTY;
     @Unique
@@ -99,7 +106,10 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
     private void peckandperch$addGoals(CallbackInfo ci) {
         goalSelector.addGoal(2, new BroodGoal((Chicken) (Object) this));
         goalSelector.addGoal(3, new LayInNestGoal((Chicken) (Object) this));
+        peckandperch$perchGoal = new PerchGoal((Chicken) (Object) this);
+        goalSelector.addGoal(4, peckandperch$perchGoal);
         goalSelector.addGoal(5, new ForageGoal((Chicken) (Object) this));
+        goalSelector.addGoal(6, new FlockGoal((Chicken) (Object) this));
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
@@ -149,9 +159,39 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
     }
 
     @Override
+    public AnimationState peckandperch$sitAnimation() {
+        return peckandperch$sitAnimation;
+    }
+
+    @Override
     public void remove(Entity.RemovalReason reason) {
         NestLaying.onRemoved((Chicken) (Object) this, reason);
+        // the POI keeps (and saves) its ticket count, so a perched chicken that dies or unloads gives its seat back
+        if (peckandperch$perchGoal != null) {
+            peckandperch$perchGoal.release();
+        }
         super.remove(reason);
+    }
+
+    @Override
+    public @Nullable PerchGoal peckandperch$perchGoal() {
+        return peckandperch$perchGoal;
+    }
+
+    /** Spec §7: foxes and ocelots do not target a perched chicken. */
+    @Override
+    public boolean canBeSeenAsEnemy() {
+        return !peckandperch$isPerched() && super.canBeSeenAsEnemy();
+    }
+
+    @Override
+    public boolean peckandperch$isPerched() {
+        return Services.PLATFORM.getChickenFlag((Chicken) (Object) this, ChickenFlag.PERCHED);
+    }
+
+    @Override
+    public void peckandperch$setPerched(boolean perched) {
+        Services.PLATFORM.setChickenFlag((Chicken) (Object) this, ChickenFlag.PERCHED, perched);
     }
 
     @Override
