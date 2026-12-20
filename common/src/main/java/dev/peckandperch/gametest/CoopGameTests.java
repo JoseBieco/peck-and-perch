@@ -141,6 +141,10 @@ final class CoopGameTests {
             helper.assertValueEqual(snapshot.hens() + snapshot.roosters(), 1, "adults");
             hen.discard();
             chick.discard();
+            // the test area outlives the test: its perch and nest would draw the next test's chickens away
+            for (BlockPos pos : List.of(board, new BlockPos(2, 1, 2), new BlockPos(8, 1, 2), new BlockPos(2, 1, 8))) {
+                helper.setBlock(pos, Blocks.AIR);
+            }
             helper.succeed();
         });
     }
