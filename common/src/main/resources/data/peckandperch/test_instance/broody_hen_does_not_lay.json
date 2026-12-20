@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "peckandperch:broody_hen_does_not_lay",
+  "max_ticks": 700,
+  "structure": "peckandperch:flat_11x4x11"
+}

@@ -57,6 +57,8 @@ final class LayingGameTests {
             });
         });
 
+        registerNestChoiceTests();
+
         ModGameTests.test("full_nest_falls_back_to_ground", helper -> {
             helper.setBlock(NEST, ModBlocks.NEST.get());
             for (int i = 0; i < NestBlockEntity.SLOTS; i++) {
@@ -66,6 +68,37 @@ final class LayingGameTests {
             helper.succeedWhen(() -> {
                 helper.assertValueEqual(groundEggs(helper), 1, "eggs on the ground");
                 helper.assertValueEqual(nest(helper).eggCount(), NestBlockEntity.SLOTS, "eggs in nest");
+            });
+        });
+    }
+
+    static void registerNestChoiceTests() {
+        // reported in play: a full nest and a nest with 1 egg; the hen in front of the full one must use the other
+        ModGameTests.test("full_nest_hen_uses_other_nest", helper -> {
+            helper.setBlock(NEST, ModBlocks.NEST.get());
+            for (int i = 0; i < NestBlockEntity.SLOTS; i++) {
+                nest(helper).addEgg(new ItemStack(Items.EGG));
+            }
+            BlockPos other = new BlockPos(8, 1, 8);
+            helper.setBlock(other, ModBlocks.NEST.get());
+            helper.getBlockEntity(other, NestBlockEntity.class).addEgg(new ItemStack(Items.EGG));
+            layNow(helper.spawn(EntityTypes.CHICKEN, new BlockPos(5, 1, 3)));
+            helper.succeedWhen(() -> {
+                helper.assertValueEqual(helper.getBlockEntity(other, NestBlockEntity.class).eggCount(), 2, "eggs in the other nest");
+                helper.assertValueEqual(groundEggs(helper), 0, "eggs on the ground");
+            });
+        });
+
+        // a broody hen sits on her nest and cannot walk to another one, so she stops laying (as real broody hens do)
+        ModGameTests.test("broody_hen_does_not_lay", helper -> {
+            Chicken hen = helper.spawn(EntityTypes.CHICKEN, new BlockPos(5, 1, 5));
+            hen.setNoAi(true);
+            layNow(hen);
+            ((RoosterChicken) hen).peckandperch$setBroody(true);
+            helper.runAtTickTime(60, () -> {
+                helper.assertValueEqual(groundEggs(helper), 0, "eggs on the ground");
+                helper.assertTrue(((NestingChicken) hen).peckandperch$getPendingEgg().isEmpty(), "broody hen carries an egg");
+                helper.succeed();
             });
         });
     }

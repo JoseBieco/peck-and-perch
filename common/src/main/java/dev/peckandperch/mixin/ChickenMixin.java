@@ -96,7 +96,7 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
     @Shadow
     public int eggTime;
 
-    /** Spec §6: sex is rolled once on the first server tick (new, born or pre-mod chickens); roosters never lay. */
+    /** Spec §6: sex is rolled once on the first server tick (new, born or pre-mod chickens); roosters and broody hens never lay. */
     @Inject(method = "aiStep", at = @At("HEAD"))
     private void peckandperch$sexAndLaying(CallbackInfo ci) {
         if (level().isClientSide()) {
@@ -110,6 +110,10 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
         }
         if (peckandperch$hatched < 0) {
             peckandperch$hatched = level().getGameTime();
+        }
+        if (peckandperch$isBroody()) {
+            // she sits on her nest and would drop the egg beside it; real broody hens stop laying too
+            eggTime = Math.max(eggTime, 2);
         }
         if (peckandperch$isRooster()) {
             eggTime = Math.max(eggTime, 2);
