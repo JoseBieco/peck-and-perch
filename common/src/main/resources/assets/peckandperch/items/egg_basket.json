@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:has_component",
+    "component": "peckandperch:egg_basket_contents",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "peckandperch:item/egg_basket_full"
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "peckandperch:item/egg_basket"
+    }
+  }
+}
