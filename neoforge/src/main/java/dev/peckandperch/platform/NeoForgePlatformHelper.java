@@ -1,5 +1,13 @@
 package dev.peckandperch.platform;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import java.util.function.BiConsumer;
 import dev.peckandperch.Constants;
 import dev.peckandperch.NeoForgeAttachments;
 import dev.peckandperch.chicken.ChickenFlag;
@@ -88,5 +96,31 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
                 event.insertAfter(new ItemStack(after), new ItemStack(item.get()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             }
         });
+    }
+
+    private static final String NETWORK_VERSION = "1";
+
+    @Override
+    public <T extends CustomPacketPayload> void registerClientbound(CustomPacketPayload.Type<T> type,
+            StreamCodec<RegistryFriendlyByteBuf, T> codec, Consumer<T> clientHandler) {
+        modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar(NETWORK_VERSION)
+                .playToClient(type, codec, (payload, context) -> clientHandler.accept(payload)));
+    }
+
+    @Override
+    public <T extends CustomPacketPayload> void registerServerbound(CustomPacketPayload.Type<T> type,
+            StreamCodec<RegistryFriendlyByteBuf, T> codec, BiConsumer<T, ServerPlayer> handler) {
+        modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar(NETWORK_VERSION)
+                .playToServer(type, codec, (payload, context) -> handler.accept(payload, (ServerPlayer) context.player())));
+    }
+
+    @Override
+    public void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {
+        PacketDistributor.sendToPlayer(player, payload);
+    }
+
+    @Override
+    public void sendToServer(CustomPacketPayload payload) {
+        ClientPacketDistributor.sendToServer(payload);
     }
 }

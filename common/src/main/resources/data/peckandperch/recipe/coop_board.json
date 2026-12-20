@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "#minecraft:planks",
+    "B": "minecraft:book",
+    "K": "minecraft:compass"
+  },
+  "pattern": [
+    "PBP",
+    "PKP"
+  ],
+  "result": {
+    "id": "peckandperch:coop_board"
+  }
+}

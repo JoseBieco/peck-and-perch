@@ -1,5 +1,6 @@
 package dev.peckandperch.nest;
 
+import dev.peckandperch.coop.FeederRules;
 import dev.peckandperch.chicken.RoosterChicken;
 import dev.peckandperch.registry.ModPoiTypes;
 import net.minecraft.core.BlockPos;
@@ -99,6 +100,15 @@ public class BroodGoal extends Goal {
         hen.getNavigation().stop();
         // a break stays under the nest's grace period so the eggs do not start cooling
         cooldown = sitTicks >= sitLimit ? SEARCH_INTERVAL + hen.getRandom().nextInt(BroodingMachine.BREAK_GRACE_TICKS / 2 - 20) : SEARCH_INTERVAL;
+        if (sitTicks >= sitLimit && feederNearNest()) {
+            cooldown = FeederRules.BROODY_BREAK_NEAR_FEEDER; // extras §4.2: food close by, a quicker meal
+        }
+    }
+
+    private boolean feederNearNest() {
+        return nest != null && hen.level() instanceof ServerLevel level && level.getPoiManager()
+                .getInRange(type -> type.is(ModPoiTypes.FEEDER), nest, (int) FeederRules.CHICK_RADIUS, PoiManager.Occupancy.ANY)
+                .findAny().isPresent();
     }
 
     private @Nullable BlockPos findNest(ServerLevel level) {

@@ -8,6 +8,7 @@
     "FishingHookAccessor",
     "FishingHookMixin",
     "FishingRodItemMixin",
+    "FenceBlockMixin",
     "FireBlockAccessor",
     "ItemStackMixin",
     "MobAccessor",

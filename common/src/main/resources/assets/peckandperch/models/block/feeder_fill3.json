@@ -1,0 +1,68 @@
+{
+  "textures": {
+    "seeds": "peckandperch:block/feeder_seeds",
+    "particle": "minecraft:block/spruce_planks"
+  },
+  "elements": [
+    {
+      "name": "seeds",
+      "from": [
+        1,
+        1,
+        4
+      ],
+      "to": [
+        15,
+        4.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            11.5,
+            15,
+            15
+          ],
+          "texture": "#seeds"
+        },
+        "east": {
+          "uv": [
+            4,
+            11.5,
+            12,
+            15
+          ],
+          "texture": "#seeds"
+        },
+        "south": {
+          "uv": [
+            1,
+            11.5,
+            15,
+            15
+          ],
+          "texture": "#seeds"
+        },
+        "west": {
+          "uv": [
+            4,
+            11.5,
+            12,
+            15
+          ],
+          "texture": "#seeds"
+        },
+        "up": {
+          "uv": [
+            1,
+            4,
+            15,
+            12
+          ],
+          "texture": "#seeds"
+        }
+      }
+    }
+  ]
+}

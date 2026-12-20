@@ -1,5 +1,13 @@
 package dev.peckandperch.platform;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.network.Channel;
+import net.minecraftforge.network.ChannelBuilder;
+import net.minecraftforge.network.PacketDistributor;
+import java.util.function.BiConsumer;
 import dev.peckandperch.Constants;
 import dev.peckandperch.platform.services.IPlatformHelper;
 import net.minecraft.core.Registry;
@@ -72,5 +80,32 @@ public class ForgePlatformHelper implements IPlatformHelper {
                 event.getEntries().putAfter(new ItemStack(after), new ItemStack(item.get()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             }
         });
+    }
+
+    private static final int NETWORK_VERSION = 1;
+    private static final Map<CustomPacketPayload.Type<?>, Channel<CustomPacketPayload>> CHANNELS = new HashMap<>();
+
+    @Override
+    public <T extends CustomPacketPayload> void registerClientbound(CustomPacketPayload.Type<T> type,
+            StreamCodec<RegistryFriendlyByteBuf, T> codec, Consumer<T> clientHandler) {
+        CHANNELS.put(type, ChannelBuilder.named(type.id()).networkProtocolVersion(NETWORK_VERSION).payloadChannel()
+                .play().clientbound().addMain(type, codec, (payload, context) -> clientHandler.accept(payload)).build());
+    }
+
+    @Override
+    public <T extends CustomPacketPayload> void registerServerbound(CustomPacketPayload.Type<T> type,
+            StreamCodec<RegistryFriendlyByteBuf, T> codec, BiConsumer<T, ServerPlayer> handler) {
+        CHANNELS.put(type, ChannelBuilder.named(type.id()).networkProtocolVersion(NETWORK_VERSION).payloadChannel()
+                .play().serverbound().addMain(type, codec, (payload, context) -> handler.accept(payload, context.getSender())).build());
+    }
+
+    @Override
+    public void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {
+        CHANNELS.get(payload.type()).send(payload, PacketDistributor.PLAYER.with(player));
+    }
+
+    @Override
+    public void sendToServer(CustomPacketPayload payload) {
+        CHANNELS.get(payload.type()).send(payload, PacketDistributor.SERVER.noArg());
     }
 }

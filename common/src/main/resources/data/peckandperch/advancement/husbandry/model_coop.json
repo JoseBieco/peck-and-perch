@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "peckandperch:coop_board"
+    },
+    "title": {
+      "translate": "advancements.peckandperch.model_coop.title"
+    },
+    "description": {
+      "translate": "advancements.peckandperch.model_coop.description"
+    }
+  },
+  "requirements": [
+    [
+      "triggered"
+    ]
+  ]
+}

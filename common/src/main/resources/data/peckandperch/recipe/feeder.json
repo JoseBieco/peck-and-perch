@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": "#minecraft:wooden_slabs"
+  },
+  "pattern": [
+    "L L",
+    "LLL"
+  ],
+  "result": {
+    "id": "peckandperch:feeder"
+  }
+}

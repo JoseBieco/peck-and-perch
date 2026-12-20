@@ -97,6 +97,11 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
         return count;
     }
 
+    /** Ticks of brooding so far, out of {@link BroodingMachine#HATCH_TICKS}. */
+    public int broodProgress() {
+        return machine.progress();
+    }
+
     public BroodState broodState() {
         return machine.state();
     }

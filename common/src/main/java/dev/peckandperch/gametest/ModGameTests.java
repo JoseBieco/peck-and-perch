@@ -31,6 +31,7 @@ public final class ModGameTests {
         EggGameTests.register();
         PredatorGameTests.register();
         BasketGameTests.register();
+        CoopGameTests.register();
     }
 
     static void test(String name, Consumer<GameTestHelper> function) {

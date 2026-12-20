@@ -1,0 +1,105 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "peckandperch:block/incubator"
+      }
+    },
+    {
+      "when": {
+        "egg_0": "1"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_1_crack1"
+      }
+    },
+    {
+      "when": {
+        "egg_0": "2"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_1_crack2"
+      }
+    },
+    {
+      "when": {
+        "egg_0": "3"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_1_crack3"
+      }
+    },
+    {
+      "when": {
+        "egg_1": "1"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_2_crack1"
+      }
+    },
+    {
+      "when": {
+        "egg_1": "2"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_2_crack2"
+      }
+    },
+    {
+      "when": {
+        "egg_1": "3"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_2_crack3"
+      }
+    },
+    {
+      "when": {
+        "egg_2": "1"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_3_crack1"
+      }
+    },
+    {
+      "when": {
+        "egg_2": "2"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_3_crack2"
+      }
+    },
+    {
+      "when": {
+        "egg_2": "3"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_3_crack3"
+      }
+    },
+    {
+      "when": {
+        "egg_3": "1"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_4_crack1"
+      }
+    },
+    {
+      "when": {
+        "egg_3": "2"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_4_crack2"
+      }
+    },
+    {
+      "when": {
+        "egg_3": "3"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_4_crack3"
+      }
+    }
+  ]
+}

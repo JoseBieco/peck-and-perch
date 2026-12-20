@@ -1,6 +1,8 @@
 {
   "values": [
     "peckandperch:nest",
-    "peckandperch:perch"
+    "peckandperch:perch",
+    "peckandperch:feeder",
+    "peckandperch:coop_board"
   ]
 }

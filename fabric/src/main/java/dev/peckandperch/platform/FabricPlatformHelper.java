@@ -1,5 +1,15 @@
 package dev.peckandperch.platform;
 
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BiConsumer;
 import dev.peckandperch.Constants;
 import dev.peckandperch.platform.services.IPlatformHelper;
 import com.google.common.collect.ImmutableSet;
@@ -55,5 +65,32 @@ public class FabricPlatformHelper implements IPlatformHelper {
     @Override
     public void addToCreativeTab(ResourceKey<CreativeModeTab> tab, Supplier<? extends ItemLike> item, ItemLike after) {
         CreativeModeTabEvents.modifyOutputEvent(tab).register(output -> output.insertAfter(after, item.get()));
+    }
+
+    /** Client receivers wait here until {@code PeckAndPerchFabricClient} registers them. */
+    public static final List<Runnable> CLIENT_RECEIVERS = new ArrayList<>();
+
+    @Override
+    public <T extends CustomPacketPayload> void registerClientbound(CustomPacketPayload.Type<T> type,
+            StreamCodec<RegistryFriendlyByteBuf, T> codec, Consumer<T> clientHandler) {
+        PayloadTypeRegistry.clientboundPlay().register(type, codec);
+        CLIENT_RECEIVERS.add(() -> ClientPlayNetworking.registerGlobalReceiver(type, (payload, context) -> clientHandler.accept(payload)));
+    }
+
+    @Override
+    public <T extends CustomPacketPayload> void registerServerbound(CustomPacketPayload.Type<T> type,
+            StreamCodec<RegistryFriendlyByteBuf, T> codec, BiConsumer<T, ServerPlayer> handler) {
+        PayloadTypeRegistry.serverboundPlay().register(type, codec);
+        ServerPlayNetworking.registerGlobalReceiver(type, (payload, context) -> handler.accept(payload, context.player()));
+    }
+
+    @Override
+    public void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {
+        ServerPlayNetworking.send(player, payload);
+    }
+
+    @Override
+    public void sendToServer(CustomPacketPayload payload) {
+        ClientPlayNetworking.send(payload);
     }
 }

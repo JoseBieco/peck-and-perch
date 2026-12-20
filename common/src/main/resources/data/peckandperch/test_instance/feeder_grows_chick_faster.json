@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "peckandperch:feeder_grows_chick_faster",
+  "max_ticks": 20,
+  "structure": "peckandperch:flat_11x4x11"
+}

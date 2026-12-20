@@ -14,11 +14,17 @@ public final class ModPoiTypes {
 
     public static final ResourceKey<PoiType> PERCH = Constants.key(Registries.POINT_OF_INTEREST_TYPE, "perch");
 
+    public static final ResourceKey<PoiType> INCUBATOR = Constants.key(Registries.POINT_OF_INTEREST_TYPE, "incubator");
+
+    public static final ResourceKey<PoiType> FEEDER = Constants.key(Registries.POINT_OF_INTEREST_TYPE, "feeder");
+
     private ModPoiTypes() {
     }
 
     public static void init() {
         Services.PLATFORM.registerPoi("nest", 1, 1, ModBlocks.NEST);
         Services.PLATFORM.registerPoi("perch", PerchSeats.COUNT, 1, ModBlocks.PERCH);
+        Services.PLATFORM.registerPoi("incubator", 0, 1, ModBlocks.INCUBATOR);
+        Services.PLATFORM.registerPoi("feeder", 0, 1, ModBlocks.FEEDER);
     }
 }

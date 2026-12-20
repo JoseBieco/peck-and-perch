@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:glass_pane",
+    "H": "minecraft:hay_block",
+    "M": "minecraft:campfire"
+  },
+  "pattern": [
+    "CGC",
+    "CHC",
+    "CMC"
+  ],
+  "result": {
+    "id": "peckandperch:incubator"
+  }
+}

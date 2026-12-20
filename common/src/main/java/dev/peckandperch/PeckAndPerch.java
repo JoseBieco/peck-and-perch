@@ -1,5 +1,8 @@
 package dev.peckandperch;
 
+import dev.peckandperch.client.CoopNotebookScreen;
+import dev.peckandperch.coop.CoopNotebookPayload;
+import dev.peckandperch.coop.CoopRefreshPayload;
 import dev.peckandperch.chicken.RoosterAvoidGoal;
 import dev.peckandperch.gametest.ModGameTests;
 import dev.peckandperch.platform.Services;
@@ -27,6 +30,10 @@ public final class PeckAndPerch {
         ModItems.init();
         ModBlockEntities.init();
         ModPoiTypes.init();
+        Services.PLATFORM.registerClientbound(CoopNotebookPayload.TYPE, CoopNotebookPayload.STREAM_CODEC,
+                // a lambda, not a method reference: the screen class must not load on a dedicated server
+                payload -> CoopNotebookScreen.receive(payload));
+        Services.PLATFORM.registerServerbound(CoopRefreshPayload.TYPE, CoopRefreshPayload.STREAM_CODEC, CoopRefreshPayload::handle);
         ModGameTests.init();
         Constants.LOG.info("Peck & Perch loaded on {}", Services.PLATFORM.getPlatformName());
     }

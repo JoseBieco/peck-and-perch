@@ -12,6 +12,9 @@
     "entrypoints": {
         "main": [
             "dev.peckandperch.PeckAndPerchFabric"
+        ],
+        "client": [
+            "dev.peckandperch.PeckAndPerchFabricClient"
         ]
     },
     "mixins": [

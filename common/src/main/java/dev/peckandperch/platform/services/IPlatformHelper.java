@@ -1,5 +1,10 @@
 package dev.peckandperch.platform.services;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
+import java.util.function.BiConsumer;
 import dev.peckandperch.chicken.ChickenFlag;
 import dev.peckandperch.chicken.SyncedChickenFlags;
 import net.minecraft.world.entity.animal.chicken.Chicken;
@@ -43,6 +48,19 @@ public interface IPlatformHelper {
     void addToCreativeTab(ResourceKey<CreativeModeTab> tab, Supplier<? extends ItemLike> item, ItemLike after);
 
     /** Spec §2: per-chicken data the client must see; Fabric/Forge use mixin synched data, NeoForge attachments. */
+    /** Registers a server → client payload; {@code clientHandler} runs on the client thread. */
+    <T extends CustomPacketPayload> void registerClientbound(CustomPacketPayload.Type<T> type,
+            StreamCodec<RegistryFriendlyByteBuf, T> codec, Consumer<T> clientHandler);
+
+    /** Registers a client → server payload; {@code handler} runs on the server thread. */
+    <T extends CustomPacketPayload> void registerServerbound(CustomPacketPayload.Type<T> type,
+            StreamCodec<RegistryFriendlyByteBuf, T> codec, BiConsumer<T, ServerPlayer> handler);
+
+    void sendToPlayer(ServerPlayer player, CustomPacketPayload payload);
+
+    /** Client side only. */
+    void sendToServer(CustomPacketPayload payload);
+
     default boolean getChickenFlag(Chicken chicken, ChickenFlag flag) {
         return ((SyncedChickenFlags) chicken).peckandperch$getFlag(flag);
     }

@@ -39,6 +39,26 @@ public final class ModItems {
     public static final Supplier<Item> EGG_BASKET = Services.PLATFORM.register(BuiltInRegistries.ITEM, "egg_basket",
             () -> new EggBasketItem(new Item.Properties().setId(Constants.key(Registries.ITEM, "egg_basket")).stacksTo(1)));
 
+    public static final Supplier<Item> INCUBATOR = Services.PLATFORM.register(BuiltInRegistries.ITEM, "incubator",
+            () -> new BlockItem(ModBlocks.INCUBATOR.get(), new Item.Properties()
+                    .setId(Constants.key(Registries.ITEM, "incubator"))
+                    .useBlockDescriptionPrefix()));
+
+    public static final Supplier<Item> FEEDER = Services.PLATFORM.register(BuiltInRegistries.ITEM, "feeder",
+            () -> new BlockItem(ModBlocks.FEEDER.get(), new Item.Properties()
+                    .setId(Constants.key(Registries.ITEM, "feeder"))
+                    .useBlockDescriptionPrefix()));
+
+    public static final Supplier<Item> CHICKEN_WIRE = Services.PLATFORM.register(BuiltInRegistries.ITEM, "chicken_wire",
+            () -> new BlockItem(ModBlocks.CHICKEN_WIRE.get(), new Item.Properties()
+                    .setId(Constants.key(Registries.ITEM, "chicken_wire"))
+                    .useBlockDescriptionPrefix()));
+
+    public static final Supplier<Item> COOP_BOARD = Services.PLATFORM.register(BuiltInRegistries.ITEM, "coop_board",
+            () -> new BlockItem(ModBlocks.COOP_BOARD.get(), new Item.Properties()
+                    .setId(Constants.key(Registries.ITEM, "coop_board"))
+                    .useBlockDescriptionPrefix()));
+
     // vanilla keeps its tab keys private in 26.4.1
     private static final ResourceKey<CreativeModeTab> FUNCTIONAL_BLOCKS =
             ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("functional_blocks"));
@@ -60,5 +80,9 @@ public final class ModItems {
         Services.PLATFORM.addToCreativeTab(INGREDIENTS, WORM);
         Services.PLATFORM.addToCreativeTab(COMBAT, ROTTEN_EGG, Items.EGG);
         Services.PLATFORM.addToCreativeTab(TOOLS, EGG_BASKET, Items.BUNDLE);
+        Services.PLATFORM.addToCreativeTab(FUNCTIONAL_BLOCKS, INCUBATOR);
+        Services.PLATFORM.addToCreativeTab(FUNCTIONAL_BLOCKS, FEEDER);
+        Services.PLATFORM.addToCreativeTab(FUNCTIONAL_BLOCKS, CHICKEN_WIRE, Items.IRON_BARS);
+        Services.PLATFORM.addToCreativeTab(FUNCTIONAL_BLOCKS, COOP_BOARD, Items.LECTERN);
     }
 }
