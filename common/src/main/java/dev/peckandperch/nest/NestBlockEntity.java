@@ -15,6 +15,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.AgeableMob;
@@ -234,6 +235,21 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
         }
         for (int i = SLOTS - 1; i >= 0; i--) {
             if (!items.get(i).isEmpty()) {
+                return removeItemNoUpdate(i);
+            }
+        }
+        return ItemStack.EMPTY;
+    }
+
+    /** Removes and returns one egg from a random filled slot (extras §3.1: what a fox grabs), or {@link ItemStack#EMPTY}. */
+    public ItemStack takeRandomEgg(RandomSource random) {
+        int filled = eggCount();
+        if (filled == 0) {
+            return ItemStack.EMPTY;
+        }
+        int pick = random.nextInt(filled);
+        for (int i = 0; i < SLOTS; i++) {
+            if (!items.get(i).isEmpty() && pick-- == 0) {
                 return removeItemNoUpdate(i);
             }
         }

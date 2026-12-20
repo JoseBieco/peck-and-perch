@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "peckandperch:fox_night",
+  "function": "peckandperch:fox_steals_only_from_unattended_nest",
+  "max_ticks": 600,
+  "structure": "peckandperch:flat_11x4x11"
+}

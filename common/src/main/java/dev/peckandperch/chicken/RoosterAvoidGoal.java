@@ -1,5 +1,6 @@
 package dev.peckandperch.chicken;
 
+import dev.peckandperch.nest.FoxStealEggGoal;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
@@ -22,6 +23,7 @@ public final class RoosterAvoidGoal extends AvoidEntityGoal<Chicken> {
     public static void onEntityJoin(Entity entity) {
         if (entity instanceof Fox fox) {
             fox.getGoalSelector().addGoal(PRIORITY, new RoosterAvoidGoal(fox, 1.6, 1.4));
+            fox.getGoalSelector().addGoal(FoxStealEggGoal.PRIORITY, new FoxStealEggGoal(fox));
         } else if (entity instanceof Ocelot ocelot) {
             ocelot.getGoalSelector().addGoal(PRIORITY, new RoosterAvoidGoal(ocelot, 0.8, 1.33));
         }

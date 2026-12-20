@@ -4,6 +4,8 @@ import dev.peckandperch.registry.ModGameRules;
 import dev.peckandperch.ModAdvancements;
 import com.mojang.serialization.Codec;
 import dev.peckandperch.chicken.ChickenFlag;
+import dev.peckandperch.chicken.AlarmCall;
+import dev.peckandperch.chicken.AlarmChicken;
 import dev.peckandperch.chicken.RoosterChicken;
 import dev.peckandperch.chicken.RoosterRivalGoal;
 import dev.peckandperch.chicken.RoosterRules;
@@ -42,7 +44,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.function.BiConsumer;
 
 @Mixin(Chicken.class)
-public abstract class ChickenMixin extends Animal implements NestingChicken, RoosterChicken, ForagingChicken, PerchingChicken {
+public abstract class ChickenMixin extends Animal implements NestingChicken, RoosterChicken, ForagingChicken, PerchingChicken, AlarmChicken {
 
     @Unique
     private static final String PENDING_EGG = "peckandperch:pending_egg";
@@ -83,6 +85,10 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
     @Unique
     private int peckandperch$forageCooldown;
     @Unique
+    private int peckandperch$alarmTicks;
+    @Unique
+    private int peckandperch$alarmCooldown;
+    @Unique
     private @Nullable PerchGoal peckandperch$perchGoal;
     @Unique
     private final AnimationState peckandperch$peckAnimation = new AnimationState();
@@ -108,6 +114,14 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
         }
         if (peckandperch$forageCooldown > 0) {
             peckandperch$forageCooldown--;
+        }
+        if (peckandperch$alarmTicks > 0) {
+            peckandperch$alarmTicks--;
+        }
+        if (peckandperch$alarmCooldown > 0) {
+            peckandperch$alarmCooldown--;
+        } else if ((tickCount + getId()) % AlarmCall.CHECK_INTERVAL == 0 && AlarmCall.tryRaise((Chicken) (Object) this)) {
+            peckandperch$alarmCooldown = AlarmCall.COOLDOWN;
         }
         if (!peckandperch$sexAssigned) {
             peckandperch$setRooster(getRandom().nextFloat() < ROOSTER_CHANCE);
@@ -231,6 +245,16 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
         } else {
             super.handleEntityEvent(id);
         }
+    }
+
+    @Override
+    public boolean peckandperch$isAlarmed() {
+        return peckandperch$alarmTicks > 0;
+    }
+
+    @Override
+    public void peckandperch$alarm(int ticks) {
+        peckandperch$alarmTicks = Math.max(peckandperch$alarmTicks, ticks);
     }
 
     @Override

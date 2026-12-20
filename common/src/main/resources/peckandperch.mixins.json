@@ -10,6 +10,8 @@
     "FishingRodItemMixin",
     "FireBlockAccessor",
     "ItemStackMixin",
+    "MobAccessor",
+    "PanicGoalMixin",
     "ThrownEggMixin"
   ],
   "client": [
