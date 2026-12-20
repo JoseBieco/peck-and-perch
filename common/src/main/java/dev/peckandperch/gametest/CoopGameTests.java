@@ -16,8 +16,10 @@ import net.minecraft.util.Unit;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.chicken.Chicken;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.CrossCollisionBlock;
@@ -26,6 +28,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 /** Extras §4: incubator, feeder, chicken wire and the coop board's survey. */
 final class CoopGameTests {
@@ -51,6 +54,19 @@ final class CoopGameTests {
     }
 
     static void register() {
+        // the E2 blocks drop themselves when broken (their contents were already dropped by the container rule)
+        ModGameTests.test("coop_blocks_drop_themselves", helper -> {
+            List<Supplier<Block>> blocks = List.of(ModBlocks.FEEDER, ModBlocks.INCUBATOR, ModBlocks.CHICKEN_WIRE, ModBlocks.COOP_BOARD);
+            for (int i = 0; i < blocks.size(); i++) {
+                BlockPos pos = new BlockPos(2 + 2 * i, 1, 5);
+                helper.setBlock(pos, blocks.get(i).get());
+                helper.getLevel().destroyBlock(helper.absolutePos(pos), true);
+                helper.assertItemEntityPresent(blocks.get(i).get().asItem(), pos, 1.0);
+            }
+            helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(helper.absolutePos(BlockPos.ZERO)).inflate(12)).forEach(ItemEntity::discard);
+            helper.succeed();
+        });
+
         ModGameTests.test("incubator_on_campfire_hatches", helper -> {
             helper.setBlock(HEAT, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, true));
             IncubatorBlockEntity incubator = incubator(helper);
