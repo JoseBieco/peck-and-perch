@@ -62,6 +62,8 @@ public final class ModItems {
     // vanilla keeps its tab keys private in 26.4.1
     private static final ResourceKey<CreativeModeTab> FUNCTIONAL_BLOCKS =
             ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("functional_blocks"));
+    private static final ResourceKey<CreativeModeTab> BUILDING_BLOCKS =
+            ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("building_blocks"));
     private static final ResourceKey<CreativeModeTab> INGREDIENTS =
             ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("ingredients"));
 
@@ -82,7 +84,9 @@ public final class ModItems {
         Services.PLATFORM.addToCreativeTab(TOOLS, EGG_BASKET, Items.BUNDLE);
         Services.PLATFORM.addToCreativeTab(FUNCTIONAL_BLOCKS, INCUBATOR);
         Services.PLATFORM.addToCreativeTab(FUNCTIONAL_BLOCKS, FEEDER);
-        Services.PLATFORM.addToCreativeTab(FUNCTIONAL_BLOCKS, CHICKEN_WIRE, Items.IRON_BARS);
+        // iron bars live in Building Blocks only, so the wire goes in both: the spec's tab and next to the bars
+        Services.PLATFORM.addToCreativeTab(FUNCTIONAL_BLOCKS, CHICKEN_WIRE);
+        Services.PLATFORM.addToCreativeTab(BUILDING_BLOCKS, CHICKEN_WIRE, Items.IRON_BARS);
         Services.PLATFORM.addToCreativeTab(FUNCTIONAL_BLOCKS, COOP_BOARD, Items.LECTERN);
     }
 }
