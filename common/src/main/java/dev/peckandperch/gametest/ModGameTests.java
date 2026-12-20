@@ -27,6 +27,7 @@ public final class ModGameTests {
         RoosterGameTests.register();
         AdvancementGameTests.register();
         PerformanceGameTests.register();
+        BreedingGameTests.register();
     }
 
     static void test(String name, Consumer<GameTestHelper> function) {

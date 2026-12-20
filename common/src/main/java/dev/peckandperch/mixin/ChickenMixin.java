@@ -1,5 +1,6 @@
 package dev.peckandperch.mixin;
 
+import dev.peckandperch.registry.ModGameRules;
 import dev.peckandperch.ModAdvancements;
 import com.mojang.serialization.Codec;
 import dev.peckandperch.chicken.ChickenFlag;
@@ -63,6 +64,9 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
     /** Entity event the client turns into the {@code crow} animation. */
     @Unique
     private static final byte CROW_EVENT = 101;
+    /** A bred hen lays within 100–200 ticks. */
+    @Unique
+    private static final int BRED_LAY_DELAY_MIN = 100;
 
     @Unique
     private boolean peckandperch$sexAssigned;
@@ -151,6 +155,30 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
                 drop.accept(level, egg);
             }
         };
+    }
+
+    /** With {@code rooster_required} on, only a rooster and a hen mate (vanilla: any two chickens). */
+    @Override
+    public boolean canMate(Animal partner) {
+        if (!super.canMate(partner)) {
+            return false;
+        }
+        // only BreedGoal asks, on the server; game rules live on ServerLevel
+        return !(level() instanceof ServerLevel server) || !server.getGameRules().get(ModGameRules.ROOSTER_REQUIRED.get())
+                || peckandperch$isRooster() != ((RoosterChicken) partner).peckandperch$isRooster();
+    }
+
+    /** With {@code rooster_required} on, the hen lays a fertile egg soon instead of a chick appearing. */
+    @Override
+    public void spawnChildFromBreeding(ServerLevel level, Animal partner) {
+        if (!level.getGameRules().get(ModGameRules.ROOSTER_REQUIRED.get())) {
+            super.spawnChildFromBreeding(level, partner);
+            return;
+        }
+        Chicken hen = peckandperch$isRooster() ? (Chicken) partner : (Chicken) (Object) this;
+        hen.eggTime = Math.min(hen.eggTime, BRED_LAY_DELAY_MIN + getRandom().nextInt(BRED_LAY_DELAY_MIN));
+        // hearts, cooldown, stats and XP as vanilla, without an offspring
+        finalizeSpawnChildFromBreeding(level, partner, null);
     }
 
     @Inject(method = "registerGoals", at = @At("TAIL"))

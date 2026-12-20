@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "peckandperch:no_rooster_required",
+  "function": "peckandperch:breeding_is_vanilla_without_rooster_rule",
+  "max_ticks": 400,
+  "structure": "peckandperch:flat_11x4x11"
+}
