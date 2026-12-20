@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "peckandperch:block/coop_board"
+    "model": "peckandperch:item/coop_board"
   }
 }

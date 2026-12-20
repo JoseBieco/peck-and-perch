@@ -35,7 +35,8 @@ def write(path, data):
         out.write(json.dumps(data, indent=2) + "\n")
 
 
-def model(name, textures, elements, parent=None):
+def model(name, textures, elements, parent="minecraft:block/block"):
+    # block/block gives the 3/4 view in the inventory and the in-hand placement of a vanilla block
     data = {"parent": parent} if parent else {}
     data["textures"] = textures
     data["elements"] = elements
@@ -111,7 +112,13 @@ for face in ("wall", "floor", "ceiling"):
         name = "coop_board_floor" if face != "wall" else "coop_board"
         variants[f"face={face},facing={facing}"] = {"model": f"peckandperch:block/{name}", "y": y}
 write("blockstates/coop_board.json", {"variants": variants})
-item("coop_board", "peckandperch:block/coop_board")
+# in the inventory the clipboard stands in the middle of the slot instead of against the back of the block
+write("models/item/coop_board.json", {"parent": "minecraft:block/block", "textures": board, "elements": [
+    element("board", [2, 1, 7.5], [14, 15, 8.5], "wood"),
+    element("paper", [3, 2, 7], [13, 12, 7.5], "paper", skip=("south",)),
+    element("clip", [6, 12, 7], [10, 14, 7.5], "wood", skip=("south",)),
+]})
+item("coop_board", "peckandperch:item/coop_board")
 
 # --- chicken wire: the vanilla bars templates with our mesh texture ---
 for part in ("post_ends", "post", "cap", "cap_alt", "side", "side_alt"):

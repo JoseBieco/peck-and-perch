@@ -1,4 +1,5 @@
 {
+  "parent": "minecraft:block/block",
   "credit": "Peck & Perch (CC-BY 4.0)",
   "texture_size": [
     128,

@@ -1,0 +1,199 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "wood": "minecraft:block/oak_planks",
+    "paper": "peckandperch:block/coop_board_paper",
+    "particle": "minecraft:block/oak_planks"
+  },
+  "elements": [
+    {
+      "name": "board",
+      "from": [
+        2,
+        1,
+        7.5
+      ],
+      "to": [
+        14,
+        15,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            1,
+            14,
+            15
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            1,
+            8.5,
+            15
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            2,
+            1,
+            14,
+            15
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            1,
+            8.5,
+            15
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            2,
+            7.5,
+            14,
+            8.5
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            2,
+            7.5,
+            14,
+            8.5
+          ],
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "paper",
+      "from": [
+        3,
+        2,
+        7
+      ],
+      "to": [
+        13,
+        12,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            4,
+            13,
+            14
+          ],
+          "texture": "#paper"
+        },
+        "east": {
+          "uv": [
+            8.5,
+            4,
+            9,
+            14
+          ],
+          "texture": "#paper"
+        },
+        "west": {
+          "uv": [
+            7,
+            4,
+            7.5,
+            14
+          ],
+          "texture": "#paper"
+        },
+        "up": {
+          "uv": [
+            3,
+            7,
+            13,
+            7.5
+          ],
+          "texture": "#paper"
+        },
+        "down": {
+          "uv": [
+            3,
+            8.5,
+            13,
+            9
+          ],
+          "texture": "#paper"
+        }
+      }
+    },
+    {
+      "name": "clip",
+      "from": [
+        6,
+        12,
+        7
+      ],
+      "to": [
+        10,
+        14,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            2,
+            10,
+            4
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            8.5,
+            2,
+            9,
+            4
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            7,
+            2,
+            7.5,
+            4
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            6,
+            7,
+            10,
+            7.5
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            6,
+            8.5,
+            10,
+            9
+          ],
+          "texture": "#wood"
+        }
+      }
+    }
+  ]
+}
