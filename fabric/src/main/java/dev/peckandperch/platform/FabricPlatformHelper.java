@@ -12,6 +12,9 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import java.util.function.Consumer;
+import net.minecraft.world.entity.Entity;
 import java.util.function.Supplier;
 
 public class FabricPlatformHelper implements IPlatformHelper {
@@ -37,6 +40,11 @@ public class FabricPlatformHelper implements IPlatformHelper {
     @Override
     public void onSetup(Runnable task) {
         task.run(); // Fabric registers immediately, so everything already exists
+    }
+
+    @Override
+    public void onServerEntityJoin(Consumer<Entity> listener) {
+        ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> listener.accept(entity));
     }
 
     @Override

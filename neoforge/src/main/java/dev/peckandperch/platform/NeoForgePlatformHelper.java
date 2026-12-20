@@ -16,6 +16,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.HashMap;
 import java.util.Map;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import java.util.function.Consumer;
+import net.minecraft.world.entity.Entity;
 import java.util.function.Supplier;
 
 public class NeoForgePlatformHelper implements IPlatformHelper {
@@ -56,6 +60,15 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public void onSetup(Runnable task) {
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(task));
+    }
+
+    @Override
+    public void onServerEntityJoin(Consumer<Entity> listener) {
+        NeoForge.EVENT_BUS.addListener((EntityJoinLevelEvent event) -> {
+            if (!event.getLevel().isClientSide()) {
+                listener.accept(event.getEntity());
+            }
+        });
     }
 
     @Override
