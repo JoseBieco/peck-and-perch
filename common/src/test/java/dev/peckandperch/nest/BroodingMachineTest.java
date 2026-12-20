@@ -88,4 +88,14 @@ class BroodingMachineTest {
         assertEquals(500, machine.progress());
         assertEquals(300, machine.absentTicks());
     }
+
+    @Test
+    void crackStageQuartersTheHatchTime() {
+        assertEquals(0, BroodingMachine.crackStage(0));
+        assertEquals(0, BroodingMachine.crackStage(BroodingMachine.HATCH_TICKS / 4 - 1));
+        assertEquals(1, BroodingMachine.crackStage(BroodingMachine.HATCH_TICKS / 4));
+        assertEquals(2, BroodingMachine.crackStage(BroodingMachine.HATCH_TICKS / 2));
+        assertEquals(3, BroodingMachine.crackStage(BroodingMachine.HATCH_TICKS * 3 / 4));
+        assertEquals(3, BroodingMachine.crackStage(BroodingMachine.HATCH_TICKS - 1));
+    }
 }

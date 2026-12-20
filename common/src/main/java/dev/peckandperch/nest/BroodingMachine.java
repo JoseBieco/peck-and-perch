@@ -4,6 +4,7 @@ package dev.peckandperch.nest;
 public final class BroodingMachine {
 
     public static final int HATCH_TICKS = 48000;
+    public static final int CRACK_STAGES = 3;
     public static final int SPOIL_TICKS = 24000;
     public static final int BREAK_GRACE_TICKS = 200;
     public static final int MIN_FERTILE = 3;
@@ -23,6 +24,11 @@ public final class BroodingMachine {
         this.state = state;
         this.progress = progress;
         this.absentTicks = absentTicks;
+    }
+
+    /** How cracked the eggs look in the nest: 0 until a quarter of the hatch time, then 1, 2 and 3. */
+    public static int crackStage(int progress) {
+        return Math.min(CRACK_STAGES, progress * (CRACK_STAGES + 1) / HATCH_TICKS);
     }
 
     public BroodState state() {

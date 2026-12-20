@@ -7,7 +7,8 @@
     },
     {
       "when": {
-        "eggs": "1|2|3|4"
+        "eggs": "1|2|3|4",
+        "hatch": "0"
       },
       "apply": {
         "model": "peckandperch:block/nest_egg_1"
@@ -15,7 +16,35 @@
     },
     {
       "when": {
-        "eggs": "2|3|4"
+        "eggs": "1|2|3|4",
+        "hatch": "1"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_1_crack1"
+      }
+    },
+    {
+      "when": {
+        "eggs": "1|2|3|4",
+        "hatch": "2"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_1_crack2"
+      }
+    },
+    {
+      "when": {
+        "eggs": "1|2|3|4",
+        "hatch": "3"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_1_crack3"
+      }
+    },
+    {
+      "when": {
+        "eggs": "2|3|4",
+        "hatch": "0"
       },
       "apply": {
         "model": "peckandperch:block/nest_egg_2"
@@ -23,7 +52,35 @@
     },
     {
       "when": {
-        "eggs": "3|4"
+        "eggs": "2|3|4",
+        "hatch": "1"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_2_crack1"
+      }
+    },
+    {
+      "when": {
+        "eggs": "2|3|4",
+        "hatch": "2"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_2_crack2"
+      }
+    },
+    {
+      "when": {
+        "eggs": "2|3|4",
+        "hatch": "3"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_2_crack3"
+      }
+    },
+    {
+      "when": {
+        "eggs": "3|4",
+        "hatch": "0"
       },
       "apply": {
         "model": "peckandperch:block/nest_egg_3"
@@ -31,10 +88,65 @@
     },
     {
       "when": {
-        "eggs": "4"
+        "eggs": "3|4",
+        "hatch": "1"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_3_crack1"
+      }
+    },
+    {
+      "when": {
+        "eggs": "3|4",
+        "hatch": "2"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_3_crack2"
+      }
+    },
+    {
+      "when": {
+        "eggs": "3|4",
+        "hatch": "3"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_3_crack3"
+      }
+    },
+    {
+      "when": {
+        "eggs": "4",
+        "hatch": "0"
       },
       "apply": {
         "model": "peckandperch:block/nest_egg_4"
+      }
+    },
+    {
+      "when": {
+        "eggs": "4",
+        "hatch": "1"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_4_crack1"
+      }
+    },
+    {
+      "when": {
+        "eggs": "4",
+        "hatch": "2"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_4_crack2"
+      }
+    },
+    {
+      "when": {
+        "eggs": "4",
+        "hatch": "3"
+      },
+      "apply": {
+        "model": "peckandperch:block/nest_egg_4_crack3"
       }
     }
   ]

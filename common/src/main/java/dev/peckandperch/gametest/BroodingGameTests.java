@@ -3,6 +3,7 @@ package dev.peckandperch.gametest;
 import dev.peckandperch.chicken.RoosterChicken;
 import dev.peckandperch.nest.BroodState;
 import dev.peckandperch.nest.BroodingMachine;
+import dev.peckandperch.nest.NestBlock;
 import dev.peckandperch.nest.NestBlockEntity;
 import dev.peckandperch.registry.ModBlocks;
 import dev.peckandperch.registry.ModComponents;
@@ -53,6 +54,17 @@ final class BroodingGameTests {
             helper.assertValueEqual(helper.getEntities(EntityTypes.CHICKEN).stream().filter(Chicken::isBaby).count(), 3L, "chicks");
             helper.assertValueEqual(nest.eggCount(), 1, "eggs left in nest");
             helper.assertFalse(((RoosterChicken) hen).peckandperch$isBroody(), "hen should stop brooding");
+            helper.succeed();
+        });
+
+        // eggs crack in three steps while they brood, and look whole again once the chicks hatch
+        ModGameTests.test("brooding_cracks_eggs", helper -> {
+            NestBlockEntity nest = nest(helper, 3, 0);
+            sittingHen(helper, nest);
+            tick(helper, nest, BroodingMachine.HATCH_TICKS / 2);
+            helper.assertValueEqual(helper.getBlockState(NEST).getValue(NestBlock.HATCH), 2, "crack stage at half time");
+            tick(helper, nest, BroodingMachine.HATCH_TICKS / 2);
+            helper.assertValueEqual(helper.getBlockState(NEST).getValue(NestBlock.HATCH), 0, "crack stage after hatching");
             helper.succeed();
         });
 

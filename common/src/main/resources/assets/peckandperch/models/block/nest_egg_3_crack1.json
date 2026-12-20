@@ -1,0 +1,7 @@
+{
+  "parent": "peckandperch:block/nest_egg_3",
+  "textures": {
+    "0": "peckandperch:block/nest_crack1",
+    "particle": "peckandperch:block/nest"
+  }
+}

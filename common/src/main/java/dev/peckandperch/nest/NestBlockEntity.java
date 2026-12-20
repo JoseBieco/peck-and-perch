@@ -133,6 +133,11 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
             case SPOIL -> nest.spoil();
             case NONE -> { }
         }
+        int stage = nest.machine.state() == BroodState.IDLE ? 0 : BroodingMachine.crackStage(nest.machine.progress());
+        BlockState current = level.getBlockState(pos);
+        if (current.hasProperty(NestBlock.HATCH) && current.getValue(NestBlock.HATCH) != stage) {
+            level.setBlock(pos, current.setValue(NestBlock.HATCH, stage), Block.UPDATE_CLIENTS);
+        }
         nest.setChanged();
     }
 

@@ -29,6 +29,8 @@ public class NestBlock extends BaseEntityBlock {
 
     // shortcut: eggs render white whatever their variant; per-variant colours need a block entity renderer, revisit in milestone 7
     public static final IntegerProperty EGGS = IntegerProperty.create("eggs", 0, NestBlockEntity.SLOTS);
+    /** Cracks on the eggs while they brood, so players can see the progress. */
+    public static final IntegerProperty HATCH = IntegerProperty.create("hatch", 0, BroodingMachine.CRACK_STAGES);
     /** Top of the nest, where a brooding hen sits. */
     public static final double HEIGHT = 0.5;
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 8, 15);
@@ -36,12 +38,12 @@ public class NestBlock extends BaseEntityBlock {
 
     public NestBlock(BlockBehaviour.Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(EGGS, 0));
+        registerDefaultState(stateDefinition.any().setValue(EGGS, 0).setValue(HATCH, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(EGGS);
+        builder.add(EGGS, HATCH);
     }
 
     @Override
