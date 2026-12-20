@@ -18,6 +18,9 @@ public final class ModPoiTypes {
 
     public static final ResourceKey<PoiType> FEEDER = Constants.key(Registries.POINT_OF_INTEREST_TYPE, "feeder");
 
+    /** Portinhola §6: only so the coop notebook can find the doors. */
+    public static final ResourceKey<PoiType> COOP_DOOR = Constants.key(Registries.POINT_OF_INTEREST_TYPE, "coop_door");
+
     private ModPoiTypes() {
     }
 
@@ -26,5 +29,6 @@ public final class ModPoiTypes {
         Services.PLATFORM.registerPoi("perch", PerchSeats.COUNT, 1, ModBlocks.PERCH);
         Services.PLATFORM.registerPoi("incubator", 0, 1, ModBlocks.INCUBATOR);
         Services.PLATFORM.registerPoi("feeder", 0, 1, ModBlocks.FEEDER);
+        Services.PLATFORM.registerPoi("coop_door", 0, 1, ModBlocks.COOP_DOOR);
     }
 }

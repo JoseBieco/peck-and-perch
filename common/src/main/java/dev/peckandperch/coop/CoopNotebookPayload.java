@@ -34,7 +34,7 @@ public record CoopNotebookPayload(BlockPos pos, Component title, CoopSnapshot sn
 
     private static void writeSnapshot(FriendlyByteBuf buf, CoopSnapshot s) {
         for (int value : new int[]{s.hens(), s.roosters(), s.chicks(), s.broody(), s.perchUsed(), s.perchSeats(),
-                s.nests(), s.fertile(), s.infertile(), s.rotten(), s.foxes()}) {
+                s.nests(), s.fertile(), s.infertile(), s.rotten(), s.foxes(), s.doors(), s.doorsOpen()}) {
             buf.writeVarInt(value);
         }
         writeInts(buf, s.broods());
@@ -49,7 +49,7 @@ public record CoopNotebookPayload(BlockPos pos, Component title, CoopSnapshot sn
     }
 
     private static CoopSnapshot readSnapshot(FriendlyByteBuf buf) {
-        int[] v = new int[11];
+        int[] v = new int[13];
         for (int i = 0; i < v.length; i++) {
             v[i] = buf.readVarInt();
         }
@@ -60,7 +60,7 @@ public record CoopNotebookPayload(BlockPos pos, Component title, CoopSnapshot sn
         for (int i = 0; i < count; i++) {
             incubators.add(new CoopSnapshot.Incubator(buf.readVarInt(), buf.readVarInt(), buf.readBoolean()));
         }
-        return new CoopSnapshot(v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9], broods, incubators, feeders, v[10], buf.readBoolean());
+        return new CoopSnapshot(v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9], broods, incubators, feeders, v[10], buf.readBoolean(), v[11], v[12]);
     }
 
     private static void writeInts(FriendlyByteBuf buf, List<Integer> values) {

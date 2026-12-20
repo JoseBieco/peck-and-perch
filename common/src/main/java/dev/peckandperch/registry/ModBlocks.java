@@ -3,6 +3,7 @@ package dev.peckandperch.registry;
 import dev.peckandperch.Constants;
 import dev.peckandperch.coop.ChickenWireBlock;
 import dev.peckandperch.coop.CoopBoardBlock;
+import dev.peckandperch.coop.CoopDoorBlock;
 import dev.peckandperch.coop.FeederBlock;
 import dev.peckandperch.coop.IncubatorBlock;
 import dev.peckandperch.coop.IncubatorRules;
@@ -77,6 +78,16 @@ public final class ModBlocks {
                     .ignitedByLava()
                     .noCollision()));
 
+    /** Portinhola: lets only the chickens of the tag through; opens at dawn, closes at 13000. */
+    public static final Supplier<Block> COOP_DOOR = Services.PLATFORM.register(BuiltInRegistries.BLOCK, "coop_door",
+            () -> new CoopDoorBlock(BlockBehaviour.Properties.of()
+                    .setId(Constants.key(Registries.BLOCK, "coop_door"))
+                    .mapColor(MapColor.WOOD)
+                    .strength(3.0F)
+                    .sound(BlockSoundSets.WOOD)
+                    .ignitedByLava()
+                    .noOcclusion()));
+
     private ModBlocks() {
     }
 
@@ -85,5 +96,6 @@ public final class ModBlocks {
         Services.PLATFORM.onSetup(() -> ((FireBlockAccessor) Blocks.FIRE).peckandperch$setFlammable(PERCH.get(), 5, 20));
         Services.PLATFORM.onSetup(() -> ((FireBlockAccessor) Blocks.FIRE).peckandperch$setFlammable(FEEDER.get(), 5, 20));
         Services.PLATFORM.onSetup(() -> ((FireBlockAccessor) Blocks.FIRE).peckandperch$setFlammable(COOP_BOARD.get(), 30, 60));
+        Services.PLATFORM.onSetup(() -> ((FireBlockAccessor) Blocks.FIRE).peckandperch$setFlammable(COOP_DOOR.get(), 5, 20));
     }
 }

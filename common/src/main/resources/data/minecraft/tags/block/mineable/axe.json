@@ -3,6 +3,7 @@
     "peckandperch:nest",
     "peckandperch:perch",
     "peckandperch:feeder",
-    "peckandperch:coop_board"
+    "peckandperch:coop_board",
+    "peckandperch:coop_door"
   ]
 }

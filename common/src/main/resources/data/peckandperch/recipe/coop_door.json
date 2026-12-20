@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "T": "#minecraft:wooden_trapdoors",
+    "D": "minecraft:daylight_detector"
+  },
+  "pattern": [
+    "NTN",
+    " D "
+  ],
+  "result": {
+    "id": "peckandperch:coop_door"
+  }
+}

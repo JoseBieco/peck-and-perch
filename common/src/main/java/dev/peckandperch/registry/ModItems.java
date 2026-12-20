@@ -59,6 +59,11 @@ public final class ModItems {
                     .setId(Constants.key(Registries.ITEM, "coop_board"))
                     .useBlockDescriptionPrefix()));
 
+    public static final Supplier<Item> COOP_DOOR = Services.PLATFORM.register(BuiltInRegistries.ITEM, "coop_door",
+            () -> new BlockItem(ModBlocks.COOP_DOOR.get(), new Item.Properties()
+                    .setId(Constants.key(Registries.ITEM, "coop_door"))
+                    .useBlockDescriptionPrefix()));
+
     // vanilla keeps its tab keys private in 26.4.1
     private static final ResourceKey<CreativeModeTab> FUNCTIONAL_BLOCKS =
             ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("functional_blocks"));
@@ -72,6 +77,9 @@ public final class ModItems {
 
     private static final ResourceKey<CreativeModeTab> TOOLS =
             ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("tools_and_utilities"));
+
+    private static final ResourceKey<CreativeModeTab> REDSTONE_BLOCKS =
+            ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("redstone_blocks"));
 
     private ModItems() {
     }
@@ -88,5 +96,6 @@ public final class ModItems {
         Services.PLATFORM.addToCreativeTab(FUNCTIONAL_BLOCKS, CHICKEN_WIRE);
         Services.PLATFORM.addToCreativeTab(BUILDING_BLOCKS, CHICKEN_WIRE, Items.IRON_BARS);
         Services.PLATFORM.addToCreativeTab(FUNCTIONAL_BLOCKS, COOP_BOARD, Items.LECTERN);
+        Services.PLATFORM.addToCreativeTab(REDSTONE_BLOCKS, COOP_DOOR, Items.OAK_TRAPDOOR);
     }
 }

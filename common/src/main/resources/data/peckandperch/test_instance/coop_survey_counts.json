@@ -1,6 +1,6 @@
 {
   "type": "minecraft:function",
-  "environment": "minecraft:default",
+  "environment": "peckandperch:coop_survey",
   "function": "peckandperch:coop_survey_counts",
   "max_ticks": 20,
   "structure": "peckandperch:flat_11x4x11"

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "peckandperch:coop_door_day",
+  "function": "peckandperch:closed_coop_door_blocks_chicken",
+  "max_ticks": 400,
+  "structure": "peckandperch:flat_11x4x11"
+}

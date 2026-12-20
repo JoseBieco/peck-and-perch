@@ -34,7 +34,7 @@ class CoopRulesTest {
     }
 
     private static CoopSnapshot snapshot(int hens, int roosters, int perchSeats, int nests, List<Integer> feeders, boolean roosterRequired) {
-        return new CoopSnapshot(hens, roosters, 0, 0, 0, perchSeats, nests, 0, 0, 0, List.of(), List.of(), feeders, 0, roosterRequired);
+        return new CoopSnapshot(hens, roosters, 0, 0, 0, perchSeats, nests, 0, 0, 0, List.of(), List.of(), feeders, 0, roosterRequired, 0, 0);
     }
 
     @Test

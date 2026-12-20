@@ -123,6 +123,7 @@ final class CoopGameTests {
             helper.succeed();
         });
 
+        // own environment (peckandperch:coop_survey): the 24-block survey would count other tests' chickens
         ModGameTests.test("coop_survey_counts", helper -> {
             BlockPos board = new BlockPos(5, 1, 5);
             helper.setBlock(board, ModBlocks.COOP_BOARD.get());

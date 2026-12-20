@@ -100,10 +100,17 @@ public final class CoopSurvey {
             }
         }
 
+        int doors = 0;
+        int doorsOpen = 0;
+        for (BlockPos pos : find(level, board, area, ModPoiTypes.COOP_DOOR)) {
+            doors++;
+            doorsOpen += level.getBlockState(pos).getValue(CoopDoorBlock.OPEN) ? 1 : 0;
+        }
+
         int foxes = level.getEntitiesOfClass(Fox.class, area).size();
         boolean roosterRequired = level.getGameRules().get(ModGameRules.ROOSTER_REQUIRED.get());
         return new CoopSnapshot(hens, roosters, chicks, broody, perched, perchSeats, nests, fertile, infertile, rotten,
-                broods, incubators, feeders, foxes, roosterRequired);
+                broods, incubators, feeders, foxes, roosterRequired, doors, doorsOpen);
     }
 
     private static List<BlockPos> find(ServerLevel level, BlockPos board, AABB area, ResourceKey<PoiType> type) {

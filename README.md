@@ -38,6 +38,14 @@ Minecraft **26.4.1** (Java Edition) · **NeoForge**, **Fabric** and **Forge** ·
 
 ![Crow](docs/screenshots/crow_side.png)
 
+### Coop door
+- **Coop Door** (2 iron nuggets, a wooden trapdoor and a daylight detector): a small passage for the coop wall. Chickens walk through it while it is open; foxes, other mobs, players and items never do.
+- It opens at dawn and closes at 13000, an hour after dusk, by the world clock (it works under a roof). A redstone signal keeps it open; right-click opens or closes it until the next dawn or dusk. In dimensions without a day cycle only redstone and right-click work.
+- Chickens still outside when it closes perch where they can, on a fence or wall, unprotected. That is on purpose: close it later with redstone if your flock wanders far.
+- Mods that cache pathfinding per block state (such as Lithium) are not tested yet and may let foxes treat an open door as open.
+
+![Coop door](docs/screenshots/coop_door.png)
+
 ### Advancements (Husbandry tab)
 - **Home Sweet Home**: watch a hen lay an egg in a nest.
 - **Which Came First?**: watch a chick hatch in a nest.

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "peckandperch:coop_door_joins_fence_wall_and_wire",
+  "max_ticks": 100,
+  "structure": "peckandperch:flat_11x4x11"
+}

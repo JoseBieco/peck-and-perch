@@ -13,6 +13,7 @@
     "ItemStackMixin",
     "MobAccessor",
     "PanicGoalMixin",
+    "PathfindingContextMixin",
     "ThrownEggMixin"
   ],
   "client": [

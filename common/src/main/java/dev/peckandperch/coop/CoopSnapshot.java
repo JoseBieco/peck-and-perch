@@ -8,7 +8,8 @@ import java.util.List;
  */
 public record CoopSnapshot(int hens, int roosters, int chicks, int broody, int perchUsed, int perchSeats,
                            int nests, int fertile, int infertile, int rotten, List<Integer> broods,
-                           List<Incubator> incubators, List<Integer> feeders, int foxes, boolean roosterRequired) {
+                           List<Incubator> incubators, List<Integer> feeders, int foxes, boolean roosterRequired,
+                           int doors, int doorsOpen) {
 
     /** One incubator: eggs inside, progress of its most advanced egg (0–100) and whether it is warm. */
     public record Incubator(int eggs, int percent, boolean heated) {

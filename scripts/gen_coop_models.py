@@ -147,3 +147,41 @@ for when, part, y in bars:
 write("blockstates/chicken_wire.json", {"multipart": parts})
 write("models/item/chicken_wire.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "peckandperch:block/chicken_wire"}})
 item("chicken_wire", "peckandperch:item/chicken_wire")
+
+# --- coop door (portinhola §7): a plank wall block with a 6x8 hole at the bottom and a sliding cover in front ---
+door = {"frame": "minecraft:block/oak_planks", "rail": "minecraft:block/stripped_spruce_log",
+        "cover": "minecraft:block/dark_oak_planks", "iron": "minecraft:block/iron_block",
+        "particle": "minecraft:block/oak_planks"}
+
+
+def front(el):
+    # parts in front of the north face have z < 0: move the uv of the faces that read z back into 0..16
+    for d, (i, j, dz) in {"west": (0, 2, 2), "east": (0, 2, -2), "up": (1, 3, 2), "down": (1, 3, -2)}.items():
+        if d in el["faces"]:
+            u = el["faces"][d]["uv"]
+            u[i], u[j] = u[i] + dz, u[j] + dz
+    return el
+
+
+door_frame = [
+    element("frame_top", [0, 8, 0], [16, 16, 16], "frame"),
+    element("frame_left", [0, 0, 0], [5, 8, 16], "frame"),
+    element("frame_right", [11, 0, 0], [16, 8, 16], "frame"),
+    front(element("rail_left", [3, 0, -1], [5, 16, 0], "rail", skip=("south",))),
+    front(element("rail_right", [11, 0, -1], [13, 16, 0], "rail", skip=("south",))),
+]
+
+
+def cover(y):
+    return [front(element("cover", [5, y, -0.75], [11, y + 9, -0.25], "cover")),
+            front(element("cover_handle", [7, y + 1, -1.5], [9, y + 2, -0.75], "iron", skip=("south",)))]
+
+
+model("coop_door", door, door_frame + cover(0))
+model("coop_door_open", door, door_frame + cover(7))  # the cover rides up to the top of the rails; the hole is clear
+parts = []
+for facing, y in rotation.items():
+    for is_open, name in (("false", "coop_door"), ("true", "coop_door_open")):
+        parts.append({"when": {"facing": facing, "open": is_open}, "apply": {"model": f"peckandperch:block/{name}", "y": y}})
+write("blockstates/coop_door.json", {"multipart": parts})
+item("coop_door", "peckandperch:block/coop_door")
