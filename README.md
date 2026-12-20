@@ -60,7 +60,7 @@ NeoForge for 26.4.1 is still a beta (`26.4.1.3-beta`).
 ## Credits
 
 - Code, models, textures and animations: José Bieco. Models, textures and animations were made in Blockbench; the projects are in `docs/blockbench/`.
-- Rooster crow sound: a **placeholder** synthesized by `scripts/gen_crow_sound.py` (no third-party audio). It will be replaced by a recorded or designed sound.
+- Rooster crow sound: trimmed from [Medium rooster crowing.ogg](https://commons.wikimedia.org/wiki/File:Medium_rooster_crowing.ogg) by alys, Wikimedia Commons, public domain.
 - Project layout based on [MultiLoader-Template](https://github.com/jaredlll08/MultiLoader-Template) by Jared.
 
 ## License
