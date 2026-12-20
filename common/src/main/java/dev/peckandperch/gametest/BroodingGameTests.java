@@ -104,7 +104,7 @@ final class BroodingGameTests {
         });
     }
 
-    private static NestBlockEntity nest(GameTestHelper helper, int fertile, int infertile) {
+    static NestBlockEntity nest(GameTestHelper helper, int fertile, int infertile) {
         helper.setBlock(NEST, ModBlocks.NEST.get());
         NestBlockEntity nest = helper.getBlockEntity(NEST, NestBlockEntity.class);
         for (int i = 0; i < infertile; i++) {
@@ -119,7 +119,7 @@ final class BroodingGameTests {
     }
 
     /** A hen without AI sitting on the nest and owning it, as BroodGoal leaves her. */
-    private static Chicken sittingHen(GameTestHelper helper, NestBlockEntity nest) {
+    static Chicken sittingHen(GameTestHelper helper, NestBlockEntity nest) {
         Chicken hen = helper.spawn(EntityTypes.CHICKEN, Vec3.atBottomCenterOf(NEST).add(0, 0.5, 0));
         hen.setNoAi(true);
         ((RoosterChicken) hen).peckandperch$setRooster(false);
@@ -128,7 +128,7 @@ final class BroodingGameTests {
         return hen;
     }
 
-    private static void tick(GameTestHelper helper, NestBlockEntity nest, int ticks) {
+    static void tick(GameTestHelper helper, NestBlockEntity nest, int ticks) {
         BlockPos pos = helper.absolutePos(NEST);
         for (int i = 0; i < ticks; i++) {
             NestBlockEntity.serverTick(helper.getLevel(), pos, nest.getBlockState(), nest);

@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancements.peckandperch.cock_a_doodle_doo.title"
+    },
+    "description": {
+      "translate": "advancements.peckandperch.cock_a_doodle_doo.description"
+    }
+  },
+  "requirements": [
+    [
+      "triggered"
+    ]
+  ]
+}

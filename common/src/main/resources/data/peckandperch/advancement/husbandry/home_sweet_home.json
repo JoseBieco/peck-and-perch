@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "peckandperch:nest"
+    },
+    "title": {
+      "translate": "advancements.peckandperch.home_sweet_home.title"
+    },
+    "description": {
+      "translate": "advancements.peckandperch.home_sweet_home.description"
+    }
+  },
+  "requirements": [
+    [
+      "triggered"
+    ]
+  ]
+}

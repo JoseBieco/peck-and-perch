@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:egg"
+    },
+    "title": {
+      "translate": "advancements.peckandperch.which_came_first.title"
+    },
+    "description": {
+      "translate": "advancements.peckandperch.which_came_first.description"
+    }
+  },
+  "requirements": [
+    [
+      "triggered"
+    ]
+  ]
+}

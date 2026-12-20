@@ -1,5 +1,6 @@
 package dev.peckandperch.mixin;
 
+import dev.peckandperch.ModAdvancements;
 import com.mojang.serialization.Codec;
 import dev.peckandperch.chicken.ChickenFlag;
 import dev.peckandperch.chicken.RoosterChicken;
@@ -131,6 +132,7 @@ public abstract class ChickenMixin extends Animal implements NestingChicken, Roo
             level().playSound(null, getX(), getY(), getZ(), ModSounds.ROOSTER_CROW.get(), SoundSource.NEUTRAL,
                     2.0F, 0.9F + getRandom().nextFloat() * 0.2F);
             level().broadcastEntityEvent(this, CROW_EVENT);
+            ModAdvancements.awardNearby((ServerLevel) level(), position(), ModAdvancements.CROW_RADIUS, ModAdvancements.COCK_A_DOODLE_DOO);
             peckandperch$crowCount++;
         }
     }

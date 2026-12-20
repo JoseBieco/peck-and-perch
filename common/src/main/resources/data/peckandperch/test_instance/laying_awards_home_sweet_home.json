@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "peckandperch:laying_awards_home_sweet_home",
+  "max_ticks": 400,
+  "structure": "peckandperch:flat_11x4x11"
+}

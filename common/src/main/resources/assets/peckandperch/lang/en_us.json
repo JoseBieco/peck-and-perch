@@ -4,5 +4,12 @@
   "item.peckandperch.fertile": "Fertile",
   "item.peckandperch.worm": "Worm",
   "block.peckandperch.perch": "Perch",
-  "subtitles.peckandperch.entity.rooster.crow": "Rooster crows"
+  "subtitles.peckandperch.entity.rooster.crow": "Rooster crows",
+  "gamerule.peckandperch.rooster_required.description": "When on, an egg is fertile only if an adult rooster is within 16 blocks of the hen that lays it. When off, every egg laid in a nest is fertile.",
+  "advancements.peckandperch.home_sweet_home.title": "Home Sweet Home",
+  "advancements.peckandperch.home_sweet_home.description": "Watch a hen lay an egg in a nest",
+  "advancements.peckandperch.which_came_first.title": "Which Came First?",
+  "advancements.peckandperch.which_came_first.description": "Watch a chick hatch in a nest",
+  "advancements.peckandperch.cock_a_doodle_doo.title": "Cock-a-Doodle-Doo",
+  "advancements.peckandperch.cock_a_doodle_doo.description": "Hear a rooster crow at dawn"
 }

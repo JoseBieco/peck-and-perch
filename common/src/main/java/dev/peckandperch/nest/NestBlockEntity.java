@@ -1,5 +1,6 @@
 package dev.peckandperch.nest;
 
+import dev.peckandperch.ModAdvancements;
 import dev.peckandperch.chicken.RoosterChicken;
 import dev.peckandperch.registry.ModComponents;
 import dev.peckandperch.Constants;
@@ -138,6 +139,7 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
     /** Spec §4: every fertile egg becomes a chick of the egg's variant; infertile ones stay. */
     private void hatch(ServerLevel level, @Nullable Chicken hen) {
         Vec3 seat = Vec3.atBottomCenterOf(worldPosition).add(0, NestBlock.HEIGHT, 0);
+        boolean hatched = false;
         for (int i = 0; i < SLOTS; i++) {
             ItemStack egg = items.get(i);
             if (!isFertile(egg)) {
@@ -149,8 +151,12 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
                 chick.snapTo(seat.x, seat.y, seat.z, level.getRandom().nextFloat() * 360.0F, 0.0F);
                 Optional.ofNullable(egg.get(DataComponents.CHICKEN_VARIANT)).ifPresent(chick::setVariant);
                 level.addFreshEntity(chick);
+                hatched = true;
             }
             items.set(i, ItemStack.EMPTY);
+        }
+        if (hatched) {
+            ModAdvancements.awardNearby(level, seat, ModAdvancements.NEST_RADIUS, ModAdvancements.WHICH_CAME_FIRST);
         }
         if (hen != null) {
             ((RoosterChicken) hen).peckandperch$setBroody(false);

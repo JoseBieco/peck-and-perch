@@ -67,7 +67,7 @@ final class RoosterGameTests {
         });
     }
 
-    private static RoosterChicken chicken(GameTestHelper helper, boolean rooster) {
+    static RoosterChicken chicken(GameTestHelper helper, boolean rooster) {
         return chicken(helper, rooster, new BlockPos(5, 1, 5));
     }
 

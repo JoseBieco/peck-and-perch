@@ -1,5 +1,6 @@
 package dev.peckandperch.nest;
 
+import dev.peckandperch.ModAdvancements;
 import dev.peckandperch.chicken.RoosterChicken;
 import dev.peckandperch.registry.ModComponents;
 import dev.peckandperch.registry.ModGameRules;
@@ -12,6 +13,8 @@ import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Unit;
 import org.jspecify.annotations.Nullable;
+
+import net.minecraft.world.phys.Vec3;
 
 import java.util.Optional;
 
@@ -47,6 +50,7 @@ public final class NestLaying {
                 && level.getBlockEntity(nest) instanceof NestBlockEntity nestEntity
                 && nestEntity.addEgg(nesting.peckandperch$getPendingEgg());
         if (stored) {
+            ModAdvancements.awardNearby(level, Vec3.atCenterOf(nest), ModAdvancements.NEST_RADIUS, ModAdvancements.HOME_SWEET_HOME);
             release(level, nest);
             nesting.peckandperch$setPending(ItemStack.EMPTY, null);
         }

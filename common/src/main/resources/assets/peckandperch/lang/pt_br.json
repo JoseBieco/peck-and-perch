@@ -4,5 +4,12 @@
   "item.peckandperch.fertile": "Fértil",
   "item.peckandperch.worm": "Minhoca",
   "block.peckandperch.perch": "Poleiro",
-  "subtitles.peckandperch.entity.rooster.crow": "Galo canta"
+  "subtitles.peckandperch.entity.rooster.crow": "Galo canta",
+  "gamerule.peckandperch.rooster_required.description": "Ligada: um ovo só é fértil se houver um galo adulto a até 16 blocos da galinha que o bota. Desligada: todo ovo posto no ninho é fértil.",
+  "advancements.peckandperch.home_sweet_home.title": "Lar, doce lar",
+  "advancements.peckandperch.home_sweet_home.description": "Veja uma galinha botar um ovo no ninho",
+  "advancements.peckandperch.which_came_first.title": "Quem nasceu primeiro?",
+  "advancements.peckandperch.which_came_first.description": "Veja um pintinho nascer no ninho",
+  "advancements.peckandperch.cock_a_doodle_doo.title": "Cocoricó",
+  "advancements.peckandperch.cock_a_doodle_doo.description": "Ouça um galo cantar ao amanhecer"
 }
