@@ -11,7 +11,8 @@ import net.minecraft.world.entity.animal.chicken.Chicken;
 /** With rooster_required on, breeding needs a rooster and a hen, and the hen lays a fertile egg instead of a chick appearing. */
 final class BreedingGameTests {
 
-    private static final BlockPos NEST = new BlockPos(5, 1, 8);
+    /** The middle of the area: every spot the hen can stroll to before laying stays within the 8-block search. */
+    private static final BlockPos NEST = new BlockPos(5, 1, 5);
 
     private BreedingGameTests() {
     }
@@ -34,7 +35,9 @@ final class BreedingGameTests {
             helper.succeedWhen(() -> {
                 helper.assertValueEqual(helper.getEntities(EntityTypes.CHICKEN).stream().filter(Chicken::isBaby).count(), 0L, "chicks");
                 NestBlockEntity nest = helper.getBlockEntity(NEST, NestBlockEntity.class);
-                helper.assertValueEqual(nest.fertileCount(), 1, "fertile eggs in the nest");
+                helper.assertValueEqual(nest.fertileCount(), 1, "fertile eggs in the nest (eggs " + nest.eggCount()
+                        + ", hen eggTime " + hen.eggTime + ", carrying " + ((dev.peckandperch.nest.NestingChicken) hen).peckandperch$getPendingEgg()
+                        + ", ground eggs " + LayingGameTests.groundEggs(helper) + ", hen at " + helper.relativePos(hen.blockPosition()) + ")");
             });
         });
 

@@ -18,17 +18,8 @@ import java.util.List;
 
 final class PerchGameTests {
 
-    private static final BlockPos PERCH = new BlockPos(3, 1, 5);
-    private static final BlockPos FENCE = new BlockPos(8, 1, 5);
-    private static final long NIGHT = 18000;
-    private static final long DAY = 6000;
-
-    private PerchGameTests() {
-    }
-
-    static void register() {
-        // spec §7: at night three chickens take the three perch seats (3 POI tickets); a fourth stands on a fence top
-        ModGameTests.test("chickens_perch_at_night", helper -> {
+    private static void perchAtNight(String name) {
+        ModGameTests.test(name, helper -> {
             helper.setBlock(PERCH, ModBlocks.PERCH.get());
             helper.setBlock(FENCE, Blocks.OAK_FENCE);
             List<Chicken> chickens = List.of(adult(helper, 2, 3), adult(helper, 4, 3), adult(helper, 5, 7), adult(helper, 6, 3));
@@ -39,7 +30,7 @@ final class PerchGameTests {
                         List<Chicken> onPerch = chickens.stream().filter(c -> perched(c) && c.getY() == helper.absolutePos(PERCH).getY() + PerchSeats.BAR_TOP).toList();
                         List<Chicken> onFence = chickens.stream().filter(c -> perched(c) && c.blockPosition().below().equals(fence)).toList();
                         helper.assertValueEqual(onPerch.size(), 3, "chickens on the perch " + chickens.stream().map(c -> helper.relativePos(c.blockPosition()) + "/" + String.format("%.3f", c.getY() - helper.absolutePos(PERCH).getY()) + "/" + perched(c)).toList());
-                        helper.assertValueEqual(onFence.size(), 1, "chickens on the fence");
+                        helper.assertValueEqual(onFence.size(), 1, "chickens on the fence " + chickens.stream().map(c -> helper.relativePos(c.blockPosition()) + "/" + perched(c)).toList());
                         helper.assertValueEqual(freePerches(helper), 0L, "perches with a free ticket");
                     })
                     .thenExecute(() -> helper.setTime(DAY))
@@ -47,8 +38,28 @@ final class PerchGameTests {
                         helper.assertTrue(chickens.stream().noneMatch(PerchGameTests::perched), "chickens leave the perch at dawn");
                         helper.assertValueEqual(freePerches(helper), 1L, "perch tickets given back");
                     })
+                    .thenExecute(() -> {
+                        // the test area outlives the test: its perch, fence and chickens would draw later tests' chickens away
+                        chickens.forEach(Chicken::discard);
+                        helper.setBlock(PERCH, Blocks.AIR);
+                        helper.setBlock(FENCE, Blocks.AIR);
+                    })
                     .thenSucceed();
         });
+    }
+
+    private static final BlockPos PERCH = new BlockPos(3, 1, 5);
+    private static final BlockPos FENCE = new BlockPos(8, 1, 5);
+    private static final long NIGHT = 18000;
+    private static final long DAY = 6000;
+
+    private PerchGameTests() {
+    }
+
+    static void register() {
+        // spec §7: at night three chickens take the three perch seats (3 POI tickets); a fourth stands on a fence top
+        // own environment (peckandperch:perch_night): loose chickens from other tests would take the seats
+        perchAtNight("chickens_perch_at_night");
 
         // spec §7/§10: a perched chicken is not a target for foxes or ocelots
         ModGameTests.test("perched_chicken_ignored_by_fox_and_ocelot", helper -> {
