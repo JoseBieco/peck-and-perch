@@ -1,0 +1,50 @@
+name: Build and Upload Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      # The tag (v0.2.0 -> 0.2.0) overrides gradle.properties' version: it names the jars and fills the mod metadata.
+      - name: Version from tag
+        run: |
+          TAG="${{ github.event.release.tag_name }}"
+          echo "MOD_VERSION=${TAG#v}" >> "$GITHUB_ENV"
+
+      - name: Build with Gradle
+        run: ./gradlew build -Pversion="$MOD_VERSION"
+
+      # Each GameTest server exits with the number of failed tests, so a failure stops the release here.
+      - name: GameTests on Forge, NeoForge and Fabric
+        run: ./gradlew --no-parallel -Pversion="$MOD_VERSION" :forge:runGameTestServer :neoforge:runGameTestServer :fabric:runGameTestServer
+
+      - name: Upload Release Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          fail_on_unmatched_files: true
+          files: |
+            forge/build/libs/*-${{ env.MOD_VERSION }}.jar
+            neoforge/build/libs/*-${{ env.MOD_VERSION }}.jar
+            fabric/build/libs/*-${{ env.MOD_VERSION }}.jar
