@@ -15,6 +15,7 @@ import dev.peckandperch.platform.services.IPlatformHelper;
 import com.google.common.collect.ImmutableSet;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.resources.ResourceKey;
@@ -43,7 +44,7 @@ public class FabricPlatformHelper implements IPlatformHelper {
     @Override
     public void registerPoi(String name, int maxTickets, int validRange, Supplier<? extends Block> block) {
         // made accessible by fabric-transitive-access-wideners; also maps the block states to the type
-        PoiTypes.register(Constants.key(Registries.POINT_OF_INTEREST_TYPE, name),
+        PoiTypes.register(BuiltInRegistries.POINT_OF_INTEREST_TYPE, Constants.key(Registries.POINT_OF_INTEREST_TYPE, name),
                 ImmutableSet.copyOf(block.get().getStateDefinition().getPossibleStates()), maxTickets, validRange);
     }
 

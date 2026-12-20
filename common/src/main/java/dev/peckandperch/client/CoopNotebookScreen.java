@@ -11,7 +11,7 @@ import dev.peckandperch.registry.ModItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -123,7 +123,7 @@ public class CoopNotebookScreen extends Screen {
 
     private void tab(GuiGraphicsExtractor g, int index, boolean selected) {
         String part = index == 0 ? "left" : "middle";
-        g.blitSprite(GuiPipeline.TEXTURED, Identifier.withDefaultNamespace("advancements/tab_above_" + part + (selected ? "_selected" : "")),
+        g.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace("advancements/tab_above_" + part + (selected ? "_selected" : "")),
                 tabX(index), tabY(), TAB_W, TAB_H);
     }
 
@@ -152,10 +152,10 @@ public class CoopNotebookScreen extends Screen {
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         int index = hoveredTab(event.x(), event.y());
-        if (event.isLeftMouse() && index >= 0 && pages.get(index) != page) {
+        if (event.button() == 0 && index >= 0 && pages.get(index) != page) {
             page = pages.get(index);
             pageTicks = 0;
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
             return true;
         }
         return super.mouseClicked(event, doubleClick);
@@ -163,9 +163,13 @@ public class CoopNotebookScreen extends Screen {
 
     // ---- drawing ----
 
+    // 26.3 passes the mouse and partial ticks to the render calls instead of keeping them on the extractor
+    private int mouseX, mouseY;
+    private float partialTicks;
+
     @Override
-    public void extractBackground(GuiGraphicsExtractor g) {
-        super.extractBackground(g);
+    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTicks) {
+        super.extractBackground(g, mouseX, mouseY, partialTicks);
         for (int i = 0; i < pages.size(); i++) {
             if (pages.get(i) != page) {
                 tab(g, i, false);
@@ -176,8 +180,11 @@ public class CoopNotebookScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        super.extractRenderState(g);
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTicks) {
+        this.mouseX = mouseX;
+        this.mouseY = mouseY;
+        this.partialTicks = partialTicks;
+        super.extractRenderState(g, mouseX, mouseY, partialTicks);
         for (int i = 0; i < pages.size(); i++) {
             g.fakeItem(tabIcon(pages.get(i)), tabX(i) + 6, tabY() + 9);
         }
@@ -201,9 +208,9 @@ public class CoopNotebookScreen extends Screen {
             case EQUIPMENT -> rows(g, equipmentRows(), y);
         }
 
-        int tab = hoveredTab(g.mouseX(), g.mouseY());
+        int tab = hoveredTab(mouseX, mouseY);
         if (tab >= 0) {
-            g.setTooltipForNextFrame(font, tabName(pages.get(tab)), g.mouseX(), g.mouseY());
+            g.setTooltipForNextFrame(font, tabName(pages.get(tab)), mouseX, mouseY);
         }
     }
 
@@ -237,7 +244,7 @@ public class CoopNotebookScreen extends Screen {
 
     // pulses so a fox near the coop catches the eye
     private void foxAlert(GuiGraphicsExtractor g, int y) {
-        float pulse = 0.5F + 0.5F * (float) Math.sin((ticks + g.partialTicks()) * 0.3F);
+        float pulse = 0.5F + 0.5F * (float) Math.sin((ticks + partialTicks) * 0.3F);
         int alpha = 0x90 + (int) (0x6F * pulse);
         g.fill(left + PAD, y, left + W - PAD, y + TILE_H, alpha << 24 | 0x8B1A1A);
         g.outline(left + PAD, y, W - 2 * PAD, TILE_H, 0xFF3A0000);
@@ -270,7 +277,7 @@ public class CoopNotebookScreen extends Screen {
         int w = W - 2 * PAD;
         for (int i = 0; i < shown; i++) {
             Row row = rows.get(i);
-            boolean hovered = g.mouseX() >= x && g.mouseX() < x + w && g.mouseY() >= y && g.mouseY() < y + ROW - 1;
+            boolean hovered = mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + ROW - 1;
             inset(g, x, y, w, ROW - 1);
             if (hovered) {
                 g.fill(x + 1, y + 1, x + w - 1, y + ROW - 2, 0x40FFFFFF);
@@ -279,7 +286,7 @@ public class CoopNotebookScreen extends Screen {
             int right = x + w - 3;
             if (row.badge() != null) {
                 int size = row.badge() == FLAME ? 14 : 16;
-                g.blitSprite(GuiPipeline.TEXTURED, row.badge(), right - size, y + (ROW - 1 - size) / 2, size, size);
+                g.blitSprite(RenderPipelines.GUI_TEXTURED, row.badge(), right - size, y + (ROW - 1 - size) / 2, size, size);
                 right -= size + 3;
             } else if (row.badgeItem() != null) {
                 g.fakeItem(row.badgeItem(), right - 16, y);
@@ -294,7 +301,7 @@ public class CoopNotebookScreen extends Screen {
                 bar(g, x + 20, y + 11, right - x - 20, row.bar(), row.color());
             }
             if (hovered && row.tooltip() != null) {
-                g.setTooltipForNextFrame(font, row.tooltip(), g.mouseX(), g.mouseY());
+                g.setTooltipForNextFrame(font, row.tooltip(), mouseX, mouseY);
             }
             y += ROW;
         }
@@ -379,7 +386,7 @@ public class CoopNotebookScreen extends Screen {
 
     /** A thin progress bar that fills up briefly each time a tab opens. */
     private void bar(GuiGraphicsExtractor g, int x, int y, int w, float fraction, int color) {
-        float t = Math.min(1F, (pageTicks + g.partialTicks()) / 8F);
+        float t = Math.min(1F, (pageTicks + partialTicks) / 8F);
         float grow = 1 - (1 - t) * (1 - t) * (1 - t);
         g.fill(x, y, x + w, y + 4, 0xFF373737);
         int fill = Math.round((w - 2) * Math.clamp(fraction, 0F, 1F) * grow);

@@ -15,7 +15,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -28,7 +28,7 @@ public final class ModBlocks {
                     .setId(Constants.key(Registries.BLOCK, "nest"))
                     .mapColor(MapColor.COLOR_YELLOW)
                     .strength(0.5F)
-                    .sound(BlockSoundSets.GRASS)
+                    .sound(SoundType.GRASS)
                     .ignitedByLava()
                     .noOcclusion()));
 
@@ -37,7 +37,7 @@ public final class ModBlocks {
                     .setId(Constants.key(Registries.BLOCK, "perch"))
                     .mapColor(MapColor.WOOD)
                     .strength(1.0F)
-                    .sound(BlockSoundSets.WOOD)
+                    .sound(SoundType.WOOD)
                     .ignitedByLava()
                     .noOcclusion()));
 
@@ -48,7 +48,7 @@ public final class ModBlocks {
                     .mapColor(MapColor.COLOR_ORANGE)
                     .strength(3.0F, 6.0F)
                     .requiresCorrectToolForDrops()
-                    .sound(BlockSoundSets.COPPER)
+                    .sound(SoundType.COPPER)
                     .lightLevel(state -> state.getValue(IncubatorBlock.LIT) ? IncubatorRules.LIGHT : 0)
                     .noOcclusion()));
 
@@ -57,7 +57,7 @@ public final class ModBlocks {
                     .setId(Constants.key(Registries.BLOCK, "feeder"))
                     .mapColor(MapColor.WOOD)
                     .strength(2.0F)
-                    .sound(BlockSoundSets.WOOD)
+                    .sound(SoundType.WOOD)
                     .ignitedByLava()
                     .noOcclusion()));
 
@@ -66,7 +66,7 @@ public final class ModBlocks {
                     .setId(Constants.key(Registries.BLOCK, "chicken_wire"))
                     .strength(2.0F, 6.0F)
                     .requiresCorrectToolForDrops()
-                    .sound(BlockSoundSets.METAL)
+                    .sound(SoundType.METAL)
                     .noOcclusion()));
 
     public static final Supplier<Block> COOP_BOARD = Services.PLATFORM.register(BuiltInRegistries.BLOCK, "coop_board",
@@ -74,7 +74,7 @@ public final class ModBlocks {
                     .setId(Constants.key(Registries.BLOCK, "coop_board"))
                     .mapColor(MapColor.WOOD)
                     .strength(1.0F)
-                    .sound(BlockSoundSets.WOOD)
+                    .sound(SoundType.WOOD)
                     .ignitedByLava()
                     .noCollision()));
 
@@ -84,7 +84,7 @@ public final class ModBlocks {
                     .setId(Constants.key(Registries.BLOCK, "coop_door"))
                     .mapColor(MapColor.WOOD)
                     .strength(3.0F)
-                    .sound(BlockSoundSets.WOOD)
+                    .sound(SoundType.WOOD)
                     .ignitedByLava()
                     .noOcclusion()));
 
