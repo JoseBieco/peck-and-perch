@@ -5,6 +5,7 @@ import dev.peckandperch.platform.services.IPlatformHelper;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
@@ -60,6 +61,15 @@ public class ForgePlatformHelper implements IPlatformHelper {
         BuildCreativeModeTabContentsEvent.BUS.addListener(event -> {
             if (event.getTabKey() == tab) {
                 event.accept(item.get());
+            }
+        });
+    }
+
+    @Override
+    public void addToCreativeTab(ResourceKey<CreativeModeTab> tab, Supplier<? extends ItemLike> item, ItemLike after) {
+        BuildCreativeModeTabContentsEvent.BUS.addListener(event -> {
+            if (event.getTabKey() == tab) {
+                event.getEntries().putAfter(new ItemStack(after), new ItemStack(item.get()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             }
         });
     }

@@ -2,7 +2,9 @@ package dev.peckandperch.nest;
 
 import dev.peckandperch.ModAdvancements;
 import dev.peckandperch.chicken.RoosterChicken;
+import com.mojang.serialization.Codec;
 import dev.peckandperch.registry.ModComponents;
+import dev.peckandperch.registry.ModItems;
 import dev.peckandperch.Constants;
 import dev.peckandperch.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -33,6 +35,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.LongStream;
 
 /** Holds up to {@link #SLOTS} eggs, one per slot. */
 public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
@@ -46,10 +49,16 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
     private static final String BROOD_PROGRESS = "peckandperch:brood_progress";
     private static final String BROOD_ABSENT = "peckandperch:brood_absent";
     private static final String BROODY_HEN = "peckandperch:broody_hen";
+    private static final String LAID_AT = "peckandperch:laid_at";
+    private static final int ROT_CHECK_INTERVAL = 20;
+    /** Laid-at time is unknown (an egg from before this was saved): the next check starts its clock. */
+    private static final long UNKNOWN = -1;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
     private BroodingMachine machine = new BroodingMachine();
     private @Nullable UUID broodyHen;
+    /** Game time each slot's egg came into the nest: it counts on while the chunk is unloaded, and costs nothing per tick. */
+    private final long[] laidAt = {UNKNOWN, UNKNOWN, UNKNOWN, UNKNOWN};
 
     public NestBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.NEST.get(), pos, state);
@@ -121,6 +130,9 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, NestBlockEntity nest) {
+        if (level.getGameTime() % ROT_CHECK_INTERVAL == 0) {
+            nest.rot(level.getGameTime());
+        }
         if (nest.machine.state() == BroodState.IDLE && nest.broodyHen == null && nest.fertileCount() == 0) {
             return;
         }
@@ -169,6 +181,27 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
         broodyHen = null;
     }
 
+    /** Turns due infertile eggs rotten; runs every 20 ticks, public so GameTests can jump ahead in time. */
+    public void rot(long now) {
+        boolean changed = false;
+        for (int i = 0; i < SLOTS; i++) {
+            ItemStack egg = items.get(i);
+            if (egg.isEmpty() || egg.is(ModItems.ROTTEN_EGG.get())) {
+                continue;
+            }
+            if (laidAt[i] == UNKNOWN) {
+                laidAt[i] = now;
+                changed = true;
+            } else if (EggRot.shouldRot(isFertile(egg), laidAt[i], now)) {
+                items.set(i, new ItemStack(ModItems.ROTTEN_EGG.get()));
+                changed = true;
+            }
+        }
+        if (changed) {
+            setChanged();
+        }
+    }
+
     private void spoil() {
         for (ItemStack egg : items) {
             egg.remove(ModComponents.FERTILE.get());
@@ -184,6 +217,7 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
         for (int i = 0; i < SLOTS; i++) {
             if (items.get(i).isEmpty()) {
                 items.set(i, egg.copyWithCount(1));
+                laidAt[i] = level != null ? level.getGameTime() : UNKNOWN;
                 setChanged();
                 return true;
             }
@@ -212,8 +246,9 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
         if (level != null && !level.isClientSide()) {
             BlockState state = getBlockState();
             int eggs = eggCount();
-            if (state.hasProperty(NestBlock.EGGS) && state.getValue(NestBlock.EGGS) != eggs) {
-                level.setBlock(worldPosition, state.setValue(NestBlock.EGGS, eggs), Block.UPDATE_ALL);
+            int fertile = fertileCount();
+            if (state.hasProperty(NestBlock.EGGS) && (state.getValue(NestBlock.EGGS) != eggs || state.getValue(NestBlock.FERTILE) != fertile)) {
+                level.setBlock(worldPosition, state.setValue(NestBlock.EGGS, eggs).setValue(NestBlock.FERTILE, fertile), Block.UPDATE_ALL);
             }
         }
     }
@@ -227,6 +262,10 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
                 BroodState.values()[Math.clamp(input.getIntOr(BROOD_STATE, 0), 0, BroodState.values().length - 1)],
                 input.getIntOr(BROOD_PROGRESS, 0), input.getIntOr(BROOD_ABSENT, 0));
         broodyHen = input.read(BROODY_HEN, UUIDUtil.CODEC).orElse(null);
+        long[] saved = input.read(LAID_AT, Codec.LONG_STREAM.xmap(LongStream::toArray, LongStream::of)).orElse(new long[0]);
+        for (int i = 0; i < SLOTS; i++) {
+            laidAt[i] = i < saved.length ? saved[i] : UNKNOWN;
+        }
     }
 
     @Override
@@ -237,6 +276,7 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
         output.putInt(BROOD_PROGRESS, machine.progress());
         output.putInt(BROOD_ABSENT, machine.absentTicks());
         output.storeNullable(BROODY_HEN, UUIDUtil.CODEC, broodyHen);
+        output.store(LAID_AT, Codec.LONG_STREAM.xmap(LongStream::toArray, LongStream::of), laidAt);
     }
 
     // --- Container ---
@@ -280,6 +320,7 @@ public class NestBlockEntity extends BlockEntity implements WorldlyContainer {
     @Override
     public void setItem(int slot, ItemStack stack) {
         items.set(slot, stack);
+        laidAt[slot] = UNKNOWN;
         setChanged();
     }
 

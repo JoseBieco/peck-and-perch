@@ -51,4 +51,9 @@ public class FabricPlatformHelper implements IPlatformHelper {
     public void addToCreativeTab(ResourceKey<CreativeModeTab> tab, Supplier<? extends ItemLike> item) {
         CreativeModeTabEvents.modifyOutputEvent(tab).register(output -> output.accept(item.get()));
     }
+
+    @Override
+    public void addToCreativeTab(ResourceKey<CreativeModeTab> tab, Supplier<? extends ItemLike> item, ItemLike after) {
+        CreativeModeTabEvents.modifyOutputEvent(tab).register(output -> output.insertAfter(after, item.get()));
+    }
 }

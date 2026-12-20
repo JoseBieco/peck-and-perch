@@ -59,7 +59,9 @@ final class BroodingGameTests {
 
         // eggs crack in three steps while they brood, and look whole again once the chicks hatch
         ModGameTests.test("brooding_cracks_eggs", helper -> {
-            NestBlockEntity nest = nest(helper, 3, 0);
+            NestBlockEntity nest = nest(helper, 3, 1);
+            // only the fertile eggs show cracks
+            helper.assertValueEqual(helper.getBlockState(NEST).getValue(NestBlock.FERTILE), 3, "fertile eggs shown");
             sittingHen(helper, nest);
             tick(helper, nest, BroodingMachine.HATCH_TICKS / 2);
             helper.assertValueEqual(helper.getBlockState(NEST).getValue(NestBlock.HATCH), 2, "crack stage at half time");

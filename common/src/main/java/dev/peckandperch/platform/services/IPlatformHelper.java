@@ -39,6 +39,9 @@ public interface IPlatformHelper {
 
     void addToCreativeTab(ResourceKey<CreativeModeTab> tab, Supplier<? extends ItemLike> item);
 
+    /** Places {@code item} right after the vanilla {@code after} in the tab, beside similar items. */
+    void addToCreativeTab(ResourceKey<CreativeModeTab> tab, Supplier<? extends ItemLike> item, ItemLike after);
+
     /** Spec §2: per-chicken data the client must see; Fabric/Forge use mixin synched data, NeoForge attachments. */
     default boolean getChickenFlag(Chicken chicken, ChickenFlag flag) {
         return ((SyncedChickenFlags) chicken).peckandperch$getFlag(flag);

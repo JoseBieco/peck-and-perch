@@ -7,7 +7,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import dev.peckandperch.nest.RottenEggItem;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 
 import java.util.function.Supplier;
@@ -28,11 +30,18 @@ public final class ModItems {
     public static final Supplier<Item> WORM = Services.PLATFORM.register(BuiltInRegistries.ITEM, "worm",
             () -> new Item(new Item.Properties().setId(Constants.key(Registries.ITEM, "worm"))));
 
+    /** Extras §3.3: an infertile egg left in a nest too long; thrown, it leaves a nausea cloud. */
+    public static final Supplier<Item> ROTTEN_EGG = Services.PLATFORM.register(BuiltInRegistries.ITEM, "rotten_egg",
+            () -> new RottenEggItem(new Item.Properties().setId(Constants.key(Registries.ITEM, "rotten_egg")).stacksTo(16)));
+
     // vanilla keeps its tab keys private in 26.4.1
     private static final ResourceKey<CreativeModeTab> FUNCTIONAL_BLOCKS =
             ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("functional_blocks"));
     private static final ResourceKey<CreativeModeTab> INGREDIENTS =
             ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("ingredients"));
+
+    private static final ResourceKey<CreativeModeTab> COMBAT =
+            ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("combat"));
 
     private ModItems() {
     }
@@ -41,5 +50,6 @@ public final class ModItems {
         Services.PLATFORM.addToCreativeTab(FUNCTIONAL_BLOCKS, NEST);
         Services.PLATFORM.addToCreativeTab(FUNCTIONAL_BLOCKS, PERCH);
         Services.PLATFORM.addToCreativeTab(INGREDIENTS, WORM);
+        Services.PLATFORM.addToCreativeTab(COMBAT, ROTTEN_EGG, Items.EGG);
     }
 }

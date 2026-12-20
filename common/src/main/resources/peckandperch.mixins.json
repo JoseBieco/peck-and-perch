@@ -9,7 +9,8 @@
     "FishingHookMixin",
     "FishingRodItemMixin",
     "FireBlockAccessor",
-    "ItemStackMixin"
+    "ItemStackMixin",
+    "ThrownEggMixin"
   ],
   "client": [
     "client.AdultChickenModelMixin",
