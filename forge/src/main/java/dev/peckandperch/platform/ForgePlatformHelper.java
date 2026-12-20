@@ -13,6 +13,10 @@ import net.minecraftforge.registries.DeferredRegister;
 
 import java.util.HashMap;
 import java.util.Map;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.eventbus.api.listener.Priority;
+import java.util.function.Consumer;
+import net.minecraft.world.entity.Entity;
 import java.util.function.Supplier;
 
 public class ForgePlatformHelper implements IPlatformHelper {
@@ -40,6 +44,15 @@ public class ForgePlatformHelper implements IPlatformHelper {
     @Override
     public void onSetup(Runnable task) {
         FMLCommonSetupEvent.getBus(modBusGroup).addListener(event -> event.enqueueWork(task));
+    }
+
+    @Override
+    public void onServerEntityJoin(Consumer<Entity> listener) {
+        EntityJoinLevelEvent.BUS.addListener(Priority.NORMAL, event -> {
+            if (!event.getLevel().isClientSide()) {
+                listener.accept(event.getEntity());
+            }
+        });
     }
 
     @Override

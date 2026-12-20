@@ -47,6 +47,7 @@ public abstract class ChickenRendererMixin extends MobRenderer<Chicken, ChickenR
         AnimationState sit = ((ForagingChicken) chicken).peckandperch$sitAnimation();
         sit.animateWhen(Services.PLATFORM.getChickenFlag(chicken, ChickenFlag.BROODY) || Services.PLATFORM.getChickenFlag(chicken, ChickenFlag.PERCHED), chicken.tickCount);
         ((RoosterRenderState) state).peckandperch$sitAnimation().copyFrom(sit);
+        ((RoosterRenderState) state).peckandperch$crowAnimation().copyFrom(((ForagingChicken) chicken).peckandperch$crowAnimation());
     }
 
     /** Runs after vanilla picked the variant model, right before drawing. */

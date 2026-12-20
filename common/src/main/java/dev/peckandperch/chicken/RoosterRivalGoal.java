@@ -13,6 +13,7 @@ public final class RoosterRivalGoal extends Goal {
 
     private static final int CHECK_INTERVAL = 40;
     private static final double SHOVE = 0.4;
+    private static final int TRIES = 10;
 
     private final Chicken chicken;
     private @Nullable Chicken rival;
@@ -48,10 +49,25 @@ public final class RoosterRivalGoal extends Goal {
         away = away.lengthSqr() < 1.0E-4 ? new Vec3(1, 0, 0) : away.normalize();
         chicken.push(away.x * SHOVE, 0.2, away.z * SHOVE);
         rival.push(-away.x * SHOVE, 0.2, -away.z * SHOVE);
-        Vec3 target = DefaultRandomPos.getPosAway(chicken, 16, 7, rival.position());
+        Vec3 target = retreatTarget(rival.position());
         if (target != null) {
             chicken.getNavigation().moveTo(target.x, target.y, target.z, 1.2);
         }
+    }
+
+    /** A random spot away from the rival, preferring one at least {@link RoosterRules#RETREAT_DISTANCE} from it. */
+    private @Nullable Vec3 retreatTarget(Vec3 from) {
+        Vec3 best = null;
+        for (int i = 0; i < TRIES; i++) {
+            Vec3 pos = DefaultRandomPos.getPosAway(chicken, 16, 7, from);
+            if (pos != null && (best == null || pos.distanceToSqr(from) > best.distanceToSqr(from))) {
+                best = pos;
+                if (pos.distanceTo(from) >= RoosterRules.RETREAT_DISTANCE) {
+                    break;
+                }
+            }
+        }
+        return best;
     }
 
     @Override

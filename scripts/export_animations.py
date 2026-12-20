@@ -72,4 +72,6 @@ write('PeckAnimation', 'Spec §8: the {@code peck} animation, played on hens and
       [definition(anims['peck'], 'PECK', VANILLA)])
 write('SitAnimation', 'Spec §8: the {@code sit} animation for brooding and perching; the rooster version also lowers the tail.',
       [definition(anims['sit'], 'SIT', VANILLA), definition(anims['sit'], 'SIT_ROOSTER', VANILLA | {'tail'})])
+write('CrowAnimation', 'Spec §8: the {@code crow} animation, played once with the dawn crow (rooster model only).',
+      [definition(anims['crow'], 'CROW', VANILLA | {'tail'})])
 print('ok')

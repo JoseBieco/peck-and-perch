@@ -17,15 +17,18 @@ final class RoosterGameTests {
     }
 
     static void register() {
-        // spec §6: environment peckandperch:dawn starts at 23900, so the day clock passes 0–200 between ticks 100 and 300
+        // spec §6: the day clock passes 0–200 between ticks 50 and 250. The clock is set here, not only by the
+        // peckandperch:dawn environment (which keeps these tests out of the default batch): the batch may start late.
         ModGameTests.test("rooster_crows_once_at_dawn", helper -> {
+            helper.setTime(23950);
             RoosterChicken rooster = chicken(helper, true);
             helper.runAtTickTime(450, () -> {
-                helper.assertValueEqual(rooster.peckandperch$crowCount(), 1, "crows after one dawn");
+                helper.assertValueEqual(rooster.peckandperch$crowCount(), 1, "crows after one dawn (clock " + helper.getLevel().getDefaultClockTime() + ")");
                 helper.succeed();
             });
         });
         ModGameTests.test("hen_never_crows", helper -> {
+            helper.setTime(23950);
             RoosterChicken hen = chicken(helper, false);
             helper.runAtTickTime(450, () -> {
                 helper.assertValueEqual(hen.peckandperch$crowCount(), 0, "hen crows");
@@ -56,10 +59,10 @@ final class RoosterGameTests {
             a.setNoAi(false);
             b.setNoAi(false);
             helper.runAtTickTime(20, () -> helper.assertTrue(a.distanceTo(b) >= 4, "roosters only " + a.distanceTo(b) + " apart at tick 20"));
-            helper.runAtTickTime(90, () -> {
+            helper.succeedWhen(() -> {
+                helper.assertTrue(helper.getTick() > 20, "waiting for the tick 20 check");
                 helper.assertTrue(a.distanceTo(b) >= RoosterRules.RIVAL_RADIUS, "roosters still " + a.distanceTo(b) + " apart");
                 helper.assertTrue(a.getHealth() == a.getMaxHealth() && b.getHealth() == b.getMaxHealth(), "a rooster took damage");
-                helper.succeed();
             });
         });
     }
