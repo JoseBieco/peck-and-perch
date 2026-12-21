@@ -41,6 +41,18 @@ final class BreedingGameTests {
             });
         });
 
+        // the real path: both in love, vanilla BreedGoal does the mating
+        ModGameTests.test("mated_hen_lays_fertile_egg", helper -> {
+            helper.setBlock(NEST, ModBlocks.NEST.get());
+            Chicken hen = chicken(helper, false, new BlockPos(4, 1, 4));
+            chicken(helper, true, new BlockPos(6, 1, 4));
+            helper.succeedWhen(() -> {
+                NestBlockEntity nest = helper.getBlockEntity(NEST, NestBlockEntity.class);
+                helper.assertValueEqual(nest.fertileCount(), 1, "fertile eggs in the nest (in love " + hen.isInLove() + ", age " + hen.getAge()
+                        + ", hen eggTime " + hen.eggTime + ", ground eggs " + LayingGameTests.groundEggs(helper) + ")");
+            });
+        });
+
         // environment peckandperch:no_rooster_required turns the gamerule off: vanilla breeding
         ModGameTests.test("breeding_is_vanilla_without_rooster_rule", helper -> {
             Chicken hen = chicken(helper, false, new BlockPos(4, 1, 4));
