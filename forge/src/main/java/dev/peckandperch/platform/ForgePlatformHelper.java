@@ -89,14 +89,21 @@ public class ForgePlatformHelper implements IPlatformHelper {
     public <T extends CustomPacketPayload> void registerClientbound(CustomPacketPayload.Type<T> type,
             StreamCodec<RegistryFriendlyByteBuf, T> codec, Consumer<T> clientHandler) {
         CHANNELS.put(type, ChannelBuilder.named(type.id()).networkProtocolVersion(NETWORK_VERSION).payloadChannel()
-                .play().clientbound().addMain(type, codec, (payload, context) -> clientHandler.accept(payload)).build());
+                .play().clientbound().addMain(type, codec, (payload, context) -> {
+                    // Forge runs handlers on the network thread; the common code expects the main thread
+                    context.enqueueWork(() -> clientHandler.accept(payload));
+                    context.setPacketHandled(true);
+                }).build());
     }
 
     @Override
     public <T extends CustomPacketPayload> void registerServerbound(CustomPacketPayload.Type<T> type,
             StreamCodec<RegistryFriendlyByteBuf, T> codec, BiConsumer<T, ServerPlayer> handler) {
         CHANNELS.put(type, ChannelBuilder.named(type.id()).networkProtocolVersion(NETWORK_VERSION).payloadChannel()
-                .play().serverbound().addMain(type, codec, (payload, context) -> handler.accept(payload, context.getSender())).build());
+                .play().serverbound().addMain(type, codec, (payload, context) -> {
+                    context.enqueueWork(() -> handler.accept(payload, context.getSender()));
+                    context.setPacketHandled(true);
+                }).build());
     }
 
     @Override
