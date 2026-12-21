@@ -6,6 +6,7 @@ import dev.peckandperch.coop.CoopSnapshot;
 import dev.peckandperch.coop.CoopSurvey;
 import dev.peckandperch.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.properties.WallSide;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -102,6 +104,9 @@ final class CoopDoorGameTests {
             helper.assertBlockProperty(DOOR.east(), FenceBlock.WEST, true);
             helper.assertBlockProperty(DOOR.west(), WallBlock.EAST, WallSide.LOW);
             helper.assertBlockProperty(DOOR.north(), CrossCollisionBlock.SOUTH, true);
+            // as tall as the wire beside it, or a chicken jumps onto the door and over the fence
+            double top = helper.getBlockState(DOOR).getCollisionShape(helper.getLevel(), helper.absolutePos(DOOR), CollisionContext.empty()).max(Direction.Axis.Y);
+            helper.assertValueEqual(top, 1.5, "blocking collision height");
             CoopSnapshot snapshot = CoopSurvey.collect(helper.getLevel(), helper.absolutePos(DOOR));
             helper.assertValueEqual(snapshot.doors(), 1, "doors in the notebook");
             helper.assertValueEqual(snapshot.doorsOpen(), 1, "open doors in the notebook");
