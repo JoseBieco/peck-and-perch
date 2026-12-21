@@ -46,6 +46,8 @@ public class CoopDoorBlock extends Block {
     public static final BooleanProperty MANUAL = BooleanProperty.create("manual");
     /** The phase the door last saw: a manual override ends when it changes. */
     public static final BooleanProperty NIGHT = BooleanProperty.create("night");
+    /** Fence height, as the chicken wire beside it: a full block is low enough for a chicken to jump onto. */
+    private static final VoxelShape BLOCKING = Shapes.box(0, 0, 0, 1, 1.5, 1);
 
     public CoopDoorBlock(Properties properties) {
         super(properties);
@@ -65,7 +67,13 @@ public class CoopDoorBlock extends Block {
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         Entity entity = context instanceof EntityCollisionContext e ? e.getEntity() : null;
-        return passes(entity, state) ? Shapes.empty() : Shapes.block();
+        return passes(entity, state) ? Shapes.empty() : BLOCKING;
+    }
+
+    // a full block for fences, walls and wire joining its sides; the collision shape is taller
+    @Override
+    protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
+        return Shapes.block();
     }
 
     private static boolean hasDayCycle(Level level) {
