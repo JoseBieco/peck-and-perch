@@ -25,12 +25,16 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
+
+import java.util.Map;
 
 /**
  * Portinhola §3–§4: a full block for everything except the chickens of the tag, which walk through it while open.
@@ -48,6 +52,12 @@ public class CoopDoorBlock extends Block {
     public static final BooleanProperty NIGHT = BooleanProperty.create("night");
     /** Fence height, as the chicken wire beside it: a full block is low enough for a chicken to jump onto. */
     private static final VoxelShape BLOCKING = Shapes.box(0, 0, 0, 1, 1.5, 1);
+    /** The model's passage, 6 wide and 8 high: a chick fits, an adult chicken (0.4 × 0.7) does not. */
+    private static final double HOLE_WIDTH = 6 / 16.0;
+    private static final double HOLE_HEIGHT = 8 / 16.0;
+    /** The open door's frame, as the model draws it (north-facing, the passage along z). */
+    private static final Map<Direction, VoxelShape> FRAME = Shapes.rotateHorizontal(Shapes.or(
+            Block.box(0, 8, 0, 16, 16, 16), Block.box(0, 0, 0, 5, 8, 16), Block.box(11, 0, 0, 16, 8, 16)));
 
     public CoopDoorBlock(Properties properties) {
         super(properties);
@@ -61,13 +71,14 @@ public class CoopDoorBlock extends Block {
     }
 
     public static boolean passes(@Nullable Entity entity, BlockState state) {
-        return entity != null && CoopDoorRules.passes(entity.typeHolder().is(PASSES), entity.isVehicle(), state.getValue(OPEN));
+        return entity != null && CoopDoorRules.passes(entity.typeHolder().is(PASSES), entity.isVehicle(), state.getValue(OPEN))
+                && CoopDoorRules.fits(entity.getBbWidth(), entity.getBbHeight(), HOLE_WIDTH, HOLE_HEIGHT);
     }
 
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         Entity entity = context instanceof EntityCollisionContext e ? e.getEntity() : null;
-        return passes(entity, state) ? Shapes.empty() : BLOCKING;
+        return passes(entity, state) ? FRAME.get(state.getValue(FACING)) : BLOCKING;
     }
 
     // a full block for fences, walls and wire joining its sides; the collision shape is taller
@@ -96,6 +107,21 @@ public class CoopDoorBlock extends Block {
         }
         if (next != old) {
             level.setBlock(pos, next, Block.UPDATE_CLIENTS);
+        }
+        if (old.getValue(OPEN) && !next.getValue(OPEN)) {
+            pushOut(level, pos, old);
+        }
+    }
+
+    /** A chicken left in the passage would be inside the closed block, and the pathfinder would walk her up onto it: move her out to her side. */
+    private static void pushOut(Level level, BlockPos pos, BlockState open) {
+        Direction axis = open.getValue(FACING);
+        Vec3 center = Vec3.atBottomCenterOf(pos);
+        for (Entity entity : level.getEntities((Entity) null, new AABB(pos), e -> passes(e, open))) {
+            double along = (entity.getX() - center.x) * axis.getStepX() + (entity.getZ() - center.z) * axis.getStepZ();
+            Direction side = along >= 0 ? axis : axis.getOpposite();
+            double reach = 0.5 + entity.getBbWidth() / 2 + 0.01;
+            entity.teleportTo(center.x + side.getStepX() * reach, entity.getY(), center.z + side.getStepZ() * reach);
         }
     }
 

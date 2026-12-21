@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "peckandperch:coop_door_day",
+  "function": "peckandperch:adult_chicken_does_not_fit_open_coop_door",
+  "max_ticks": 400,
+  "structure": "peckandperch:flat_11x4x11"
+}

@@ -29,6 +29,13 @@ class CoopDoorRulesTest {
         assertFalse(CoopDoorRules.passes(true, true, true));
     }
 
+    @Test
+    void onlyAChickFitsThePassage() {
+        double hole = 6 / 16.0, high = 8 / 16.0;
+        assertTrue(CoopDoorRules.fits(0.2, 0.35, hole, high), "chick");
+        assertFalse(CoopDoorRules.fits(0.4, 0.7, hole, high), "adult chicken");
+    }
+
     private static boolean auto(long dayTime, boolean openNow) {
         return CoopDoorRules.open(dayTime, true, false, false, openNow);
     }

@@ -11,6 +11,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CrossCollisionBlock;
 import net.minecraft.world.level.block.FenceBlock;
@@ -46,7 +47,7 @@ final class CoopDoorGameTests {
             }
         }
         // by day only a manual close keeps the door shut: the clock reopens it on its first tick
-        helper.setBlock(DOOR, ModBlocks.COOP_DOOR.get().defaultBlockState().setValue(CoopDoorBlock.OPEN, open)
+        helper.setBlock(DOOR, ModBlocks.COOP_DOOR.get().defaultBlockState().setValue(CoopDoorBlock.FACING, Direction.WEST).setValue(CoopDoorBlock.OPEN, open)
                 .setValue(CoopDoorBlock.MANUAL, !open));
     }
 
@@ -84,9 +85,11 @@ final class CoopDoorGameTests {
     }
 
     static void register() {
+        // the passage is chick-sized (portinhola): chicks walk through, adult chickens do not fit
         ModGameTests.test("chicken_walks_through_open_coop_door", helper -> {
             pen(helper, true);
-            Mob chicken = walker(helper, EntityTypes.CHICKEN);
+            Chicken chicken = walker(helper, EntityTypes.CHICKEN);
+            chicken.setBaby(true);
             helper.startSequence()
                     .thenWaitUntil(() -> helper.assertTrue(inPen(helper, chicken), "chicken reaches the pen through the door"))
                     .thenExecute(chicken::discard)
@@ -94,6 +97,29 @@ final class CoopDoorGameTests {
         });
         stayOut("fox_blocked_by_open_coop_door", EntityTypes.FOX, true);
         stayOut("closed_coop_door_blocks_chicken", EntityTypes.CHICKEN, false);
+        stayOut("adult_chicken_does_not_fit_open_coop_door", EntityTypes.CHICKEN, true);
+
+        // a chicken standing in the passage when the door closes must not end up on top of it (and walk off over the wire)
+        ModGameTests.test("coop_door_closing_on_chicken", helper -> {
+            pen(helper, true);
+            helper.setBlock(DOOR.above(), Blocks.AIR);
+            Chicken chicken = helper.spawnWithNoFreeWill(EntityTypes.CHICKEN, DOOR);
+            chicken.setBaby(true);
+            BlockPos door = helper.absolutePos(DOOR);
+            BlockPos target = helper.absolutePos(START);
+            helper.onEachTick(() -> {
+                if (chicken.getNavigation().isDone()) {
+                    chicken.getNavigation().moveTo(target.getX() + 0.5, target.getY(), target.getZ() + 0.5, 1.0);
+                }
+            });
+            helper.startSequence()
+                    .thenExecute(() -> helper.useBlock(DOOR))
+                    .thenExecute(() -> helper.assertBlockProperty(DOOR, CoopDoorBlock.OPEN, false))
+                    .thenExecuteFor(200, () -> helper.assertTrue(chicken.getY() < door.getY() + 0.9, "chicken climbed onto the closed door"))
+                    .thenExecute(() -> helper.assertFalse(chicken.getBoundingBox().intersects(new net.minecraft.world.phys.AABB(door)), "chicken still inside the closed door"))
+                    .thenExecute(chicken::discard)
+                    .thenSucceed();
+        });
 
         // spec §6: fences, walls and chicken wire join the door's sides; the notebook counts it
         ModGameTests.test("coop_door_joins_fence_wall_and_wire", helper -> {

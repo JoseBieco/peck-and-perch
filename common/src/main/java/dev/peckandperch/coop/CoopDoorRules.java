@@ -17,6 +17,11 @@ public final class CoopDoorRules {
         return open && passerType && !hasPassenger;
     }
 
+    /** Only a body smaller than the passage gets through it. */
+    public static boolean fits(double width, double height, double holeWidth, double holeHeight) {
+        return width < holeWidth && height < holeHeight;
+    }
+
     public static boolean night(long dayTime) {
         return Math.floorMod(dayTime, DAY_TICKS) >= CLOSE_TIME;
     }
