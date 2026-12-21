@@ -8,6 +8,7 @@ import dev.peckandperch.coop.FeederRules;
 import dev.peckandperch.nest.BroodingMachine;
 import dev.peckandperch.platform.Services;
 import dev.peckandperch.registry.ModItems;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -152,7 +153,7 @@ public class CoopNotebookScreen extends Screen {
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         int index = hoveredTab(event.x(), event.y());
-        if (event.button() == 0 && index >= 0 && pages.get(index) != page) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && index >= 0 && pages.get(index) != page) {
             page = pages.get(index);
             pageTicks = 0;
             minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
